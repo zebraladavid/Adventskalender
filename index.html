@@ -105,7 +105,11 @@ main{flex:1;display:flex;flex-direction:column;padding-bottom:calc(92px + env(sa
 .flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
 .flipper.facedown{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face.back{transform:rotateY(180deg)}
+.face.back{transform:rotateY(180deg);padding:0;border:0;background:none;min-height:0;border-radius:0}
+.flipper.facedown .face.front{visibility:hidden;transition:visibility 0s .35s}
+.flipper:not(.facedown) .face.back{visibility:hidden;transition:visibility 0s .35s}
+.face.front,.face.back{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
 .r-common{--rc:#8aa5ab;--rc2:#4a626a}
 .r-rare{--rc:#4aa3ff;--rc2:#1c5aa6}
 .r-epic{--rc:#b36bff;--rc2:#62279e}
@@ -251,6 +255,50 @@ summary{cursor:pointer;padding:8px 0}
 .slot.shown .c-art{animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes popin{from{transform:scale(.9)}}
 .c-flavor{-webkit-line-clamp:4}
+
+/* Rahmen je Kategorie */
+.k-urlaub.frame{background:repeating-linear-gradient(-45deg,#e8334a 0 3cqw,#fff 3cqw 6cqw,#2b6fd8 6cqw 9cqw,#fff 9cqw 12cqw)}
+.k-urlaub .inner{background:linear-gradient(180deg,#16293f,#0c1829)}
+.k-urlaub .c-art{border:.9cqw solid #f6ead2;border-radius:1cqw;transform:rotate(-1.4deg);box-shadow:0 1cqw 2cqw rgba(0,0,0,.5)}
+.k-urlaub .c-meta span:first-child::before{content:"✉ "}
+.k-foto.frame{background:linear-gradient(145deg,#fff,#d9d2c4 60%,#fff)}
+.k-foto .inner{background:#f6f1e7}
+.k-foto .c-name{color:#2a2420}
+.k-foto .c-meta{color:#8a7f70}
+.k-foto .c-flavor{color:#4a4038}
+.k-foto .c-foot{color:#8a7f70}
+.k-foto .c-art{border:1.4cqw solid #fff;border-radius:.6cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.35);transform:rotate(1deg)}
+.k-foto .c-el{color:#6a5f52;border-color:#6a5f52;background:transparent}
+.k-foto .c-art{aspect-ratio:1/1}
+.c-art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.k-paar .inner{background:radial-gradient(circle at 50% 0,#4a1636,#1c0a1e 70%)}
+.k-paar.frame{animation:lvg 2.8s ease-in-out infinite}
+@keyframes lvg{50%{box-shadow:0 0 22px 3px rgba(255,100,150,.55)}}
+.k-paar .c-foot::before,.k-paar .c-foot::after{content:"♥";color:#ff7a9a;margin:0 2cqw;animation:pulse 1.4s ease-in-out infinite;display:inline-block}
+.k-erlebnis .inner{background:radial-gradient(circle at 0 50%,#0a1424 0 3.4cqw,transparent 3.6cqw),radial-gradient(circle at 100% 50%,#0a1424 0 3.4cqw,transparent 3.6cqw),linear-gradient(180deg,#2c1f44,#150f26)}
+.k-erlebnis .c-meta{border-top:.4cqw dashed rgba(255,255,255,.25);padding-top:1.6cqw}
+.k-haus .inner,.k-hauskauf .inner{background:linear-gradient(rgba(130,190,255,.14) .3cqw,transparent .3cqw) 0 0/5cqw 5cqw,linear-gradient(90deg,rgba(130,190,255,.14) .3cqw,transparent .3cqw) 0 0/5cqw 5cqw,linear-gradient(180deg,#10345e,#0a2142)}
+.k-wohnung .inner{background:linear-gradient(180deg,#3a2818,#1c1209)}
+.k-reno.frame{background:repeating-linear-gradient(45deg,#f2b84b 0 3cqw,#222 3cqw 6cqw)}
+.k-reno .inner{background:linear-gradient(180deg,#2a2620,#14110d)}
+.k-advent.frame{background:repeating-linear-gradient(45deg,#d8262f 0 3cqw,#fff 3cqw 6cqw)}
+.k-advent .inner{background:linear-gradient(180deg,#2b1020,#14080f)}
+.catrow{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.catrow::-webkit-scrollbar{display:none}
+.cchip{flex:none;border:1px solid var(--line);background:rgba(19,35,58,.85);color:var(--muted);border-radius:99px;padding:7px 12px;font:700 12px/1 var(--font-body);cursor:pointer}
+.cchip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.door .bdg{position:absolute;right:6px;bottom:5px;font:800 11px/1 var(--font-body);background:var(--gold);color:#2a1a05;padding:3px 5px;border-radius:99px}
+
+/* Umdrehen ohne 3D-Rückseite: robust auf allen Handys */
+.flipper{transition:none;transform-style:flat}
+.flipper.facedown{transform:none}
+.face{backface-visibility:visible;-webkit-backface-visibility:visible}
+.face.back{transform:none}
+.flipper.facedown .face.front{visibility:hidden;transition:none}
+.flipper:not(.facedown) .face.back{visibility:hidden;transition:none}
+.flipper.flipping{animation:flipx .64s ease-in-out}
+@keyframes flipx{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+#packTitle{font-size:19px;line-height:1.15;margin:0}
 </style>
 </head><body>
 
@@ -289,6 +337,7 @@ summary{cursor:pointer;padding:8px 0}
       <div class="bar"><i id="collBar" style="width:0"></i></div>
       <div class="rar-row" id="rarRow"></div>
     </div>
+    <div class="catrow" id="catRow"></div>
     <div class="grid" id="grid"></div>
     <details>
       <summary>Optionen und Test</summary>
@@ -324,103 +373,248 @@ summary{cursor:pointer;padding:8px 0}
 /* =====================================================================
    INHALT – hier kannst du Geschenke und Karten ändern
    ===================================================================== */
-/* Die 24 Geschenke für Sasi: [Titel, Text, Seltenheit, Motiv, Optionen] – Tür 12 und 24 sind legendär */
+/* Geschenke und Sammelkarten */
 const GIFT_DATA=[
- ['Kakao-Spaziergang','Ein gemeinsamer Spaziergang mit anschließendem heißem Kakao. Ich trage die Thermoskanne, du die Verantwortung.','common','mug',{liq:'#5a2f1a',cream:true,band:'#ed2939'}],
- ['Überraschungsblume','Eine Überraschungsblume. Wenn sie sprechen könnte, würde sie sagen: Er hat tatsächlich mitgedacht.','common','tulpe'],
- ['Spülmaschine','Ich räume die Spülmaschine aus. Auch die Tassen oben rechts, die sich immer so schön verstecken.','common','teller'],
- ['Massage mit Öl','10 Minuten Massage mit warmem Öl. Beschwerden bitte erst nach Minute 10 einreichen.','epic','spa'],
- ['Du entscheidest','Du darfst entscheiden, welchen Film oder welche Serie wir schauen. Mein Protest bleibt lautlos.','common','fernbed'],
- ['Deine Musik','Heute darfst du den ganzen Tag deine Musik im Haus hören. Ich trage Kopfhörer und Würde.','common','note'],
- ['Aschenbrödel','Gemeinsam „Drei Haselnüsse für Aschenbrödel“ schauen. Ich tue so, als würde ich das nicht jedes Jahr mögen.','common','haselnuss'],
- ['Fußmassage','10 Minuten Fußmassage. Du musst nur stillhalten und nicht über meine Technik lachen.','rare','fuesse'],
- ['Lieblingssnacks','Ich überrasche dich mit deinen absoluten Lieblingssnacks. Ja, ich weiß, welche. Ich habe Beweise.','common','snacks'],
- ['Französischer Zopf','15 Minuten französisch flechten. Ich gebe mein Bestes und YouTube sein Möglichstes.','rare','zopf',{hair:'#6b3f26'}],
- ['Wunschaufgabe','Ich erledige eine lästige Haushaltsaufgabe deiner Wahl. Wähle weise, mein Ego hat Muskelkater.','common','broom'],
- ['Konzerttickets','Konzerttickets für Pizzera & Jaus. Der Beweis, dass ich auch Überraschungen kann.','legendary','concert'],
- ['Butler-Tag','Einen Tag lang bin ich dein Butler, mit Getränken, Essen und allem, was du möchtest. Mit Fliege, ohne Widerrede.','epic','butler'],
- ['Dein Lieblingsfilm','Deinen absoluten Lieblingsfilm schauen. LOL. Ich kann ihn schon innerlich mitsprechen.','rare','popcorn'],
- ['Frühstück ans Bett','Frühstück ans Bett. Krümel inklusive, Beschwerden bitte schriftlich.','rare','tray'],
- ['Bad putzen','Ich putze das Badezimmer unten für dich. Der Schwamm und ich sind schon per Du.','common','bath'],
- ['Neue Flechtfrisur','Eine neue Flechtfrisur lernen und ausprobieren. Du bist das Versuchskaninchen mit dem schönsten Haar.','common','zopf',{hair:'#c9873f'}],
- ['Lieblingsessen','Ich mache dir dein Lieblingsessen. Die Feuerwehr ist informiert, nur zur Sicherheit.','rare','pot'],
- ['Aufgabe übernommen','Ich übernehme eine Aufgabe von dir. Du wirst sie nie wiedersehen und nie vermissen.','common','washer'],
- ['Rücken & Kopf','15 Minuten Rücken kraulen und Kopf massieren. Nicht verhandelbar, aber sehr angenehm.','rare','decke'],
- ['Weihnachtsfilm','Gemeinsam einen Weihnachtsfilm schauen. Ich werde nur einmal kurz gerührt sein. Vielleicht zweimal.','common','tv'],
- ['Kleine Überraschung','Eine kleine Überraschung, die ich extra für dich besorgt habe. Ich verrate nichts und zapple.','rare','present'],
- ['Wellnessabend','Ein kleiner Wellnessabend mit Baden, Kerzen und Entspannung. Ich bringe das Handtuch und halte den Mund.','epic','kerze'],
- ['Großes Geschenk','Dein großes Weihnachtsgeschenk. Dave hat sich Mühe gegeben, bitte alle Erwartungen lächelnd hochhalten.','legendary','present',{big:true}]
+ ["Kakao-Spaziergang","Ein gemeinsamer Spaziergang mit anschließendem heißem Kakao. Ich trage die Thermoskanne, du die Verantwortung.","common","mug",{liq:'#5a2f1a',cream:true,band:'#ed2939'}],
+ ["Überraschungsblume","Eine Überraschungsblume. Wenn sie sprechen könnte, würde sie sagen: Ich Liebe dich.","common","tulpe"],
+ ["Spülmaschine","Ich räume die Spülmaschine für dich aus.","common","teller"],
+ ["Massage mit Öl","10 Minuten Massage mit warmem Öl. Beschwerden bitte erst nach Minute 10 einreichen.","epic","spa"],
+ ["Du entscheidest","Du darfst entscheiden, welchen Film oder welche Serie wir schauen. Mein Protest bleibt lautlos.","common","fernbed"],
+ ["Deine Musik","Heute darfst du den ganzen Tag deine Musik im Haus hören. Ich singe mit dir alles mit.","common","note"],
+ ["Aschenbrödel","Gemeinsam „Drei Haselnüsse für Aschenbrödel“ schauen. Ich bin gespannt :P.","common","haselnuss"],
+ ["Fußmassage","10 Minuten Fußmassage. Du musst nur stillhalten und nicht über meine Technik lachen.","rare","fuesse"],
+ ["Lieblingssnacks","Ich überrasche dich mit deinen absoluten Lieblingssnacks. Ja, ich weiß, welche.","common","snacks"],
+ ["Französischer Zopf","15 Minuten französisch flechten. Ich gebe mein Bestes und YouTube sein Möglichstes.","rare","zopf",{hair:'#6b3f26'}],
+ ["Dein Lieblingsfilm","Deinen absoluten Lieblingsfilm schauen. LOL. Ich kann ihn schon innerlich mitsprechen.","rare","popcorn"],
+ ["Konzerttickets","Konzerttickets für Pizzera & Jaus. IN ÖSTERREICH WOW!.","legendary","concert"],
+ ["Butler-Tag","Einen Tag lang bin ich dein Butler, mit Getränken, Essen und allem, was du möchtest. Mit Fliege, ohne Widerrede.","epic","butler"],
+ ["Wunschaufgabe","Ich erledige eine lästige Haushaltsaufgabe deiner Wahl. Wähle weise.","common","broom"],
+ ["Frühstück ans Bett","Frühstück ans Bett. Krümel inklusive, Beschwerden bitte schriftlich.","rare","tray"],
+ ["Bad putzen","Ich putze das Badezimmer unten für dich. Der Schwamm und ich sind schon per Du.","common","bath"],
+ ["Neue Flechtfrisur","Eine neue Flechtfrisur lernen und ausprobieren. Du bist das Versuchskaninchen mit dem schönsten Haar.","common","zopf",{hair:'#c9873f'}],
+ ["Rücken knacken lassen","Ich mache mit dir alle deine Youtube Videos und wir lassen es knacken :P","rare","tv"],
+ ["Aufgabe übernommen","Ich übernehme eine Aufgabe von dir. Du wirst sie nie wiedersehen und nie vermissen.","common","washer"],
+ ["Rücken & Kopf","15 Minuten Rücken kraulen und Kopf massieren. Nicht verhandelbar, aber sehr angenehm.","rare","decke"],
+ ["Weihnachtsfilm","Gemeinsam einen Weihnachtsfilm schauen. Ich werde nur einmal kurz gerührt sein. Vielleicht zweimal.","common","tv"],
+ ["Wellnessabend","Ein kleiner Wellnessabend mit Baden, Kerzen und Entspannung. Ich bringe das Handtuch und halte den Mund.","epic","kerze"],
+ ["Kleine Überraschung","Eine kleine Überraschung, die ich extra für dich besorgt habe. Ich verrate nichts und zapple.","rare","present"],
+ ["Lass uns doch mal gemeinsam lachen :D","Wir gehen zusammen auf eine Comedy Show und lachen uns hoffentlich kaputt :P","legendary","concert"],
 ];
-/* Die 58 Sammelkarten: [Name, Kategorie, Land, Seltenheit, Motiv, Text, Optionen] */
 const COLLECT_DATA=[
- ['Unser Haus','haus','','epic','haus','Zwei Leute, ein Haus, unzählige Meinungen zur Heizung. Immerhin hat die Eingangstür ein Herz.'],
- ['Briefkasten','haus','','common','mailbox','Zwei Namen am Briefkasten. Seine Post: Werbung. Ihre Post: Pakete. Gerecht ist anders.'],
- ['Spülmaschine','haus','','common','teller','Dave räumt sie aus, Sasi bewundert es. Beide halten das für eine faire Arbeitsteilung.'],
- ['Badezimmer unten','haus','','rare','bath','Hier blubbert das Glück. Und manchmal Dave mit dem Schwamm, aber nur auf Bestellung.'],
- ['Kamin','haus','','rare','kamin','Knistert romantisch, bis jemand fragt, wer Holz holt. Danach knistert nur noch die Stimmung.'],
- ['Terrasse','haus','','common','grill','Im Sommer Grillparadies, im Dezember Eisfach mit Aussicht. Dave grillt trotzdem, mit Mütze.'],
- ['Waschmaschine','haus','','common','washer','Dreht sich schneller als Dave bei der Frage, wo seine Socken sind. Die zweite hat sie gefressen.'],
- ['Die Mini-Wohnung','wohnung','','epic','mini','Schlafen, kochen und leben im selben Raum. Man nennt das Nähe, nicht Platzmangel.'],
- ['Sofa mit Bettfunktion','wohnung','','common','sofa','Tagsüber Couch, nachts Bett, morgens Rückenschmerzen. Ein Allrounder mit Charakter.'],
- ['Kühlschrank','wohnung','','common','fridge','Fasst eine Packung Milch und ein Geheimnis. Beides gehört Sasi.'],
- ['Wäscheständer','wohnung','','common','waesche','Steht immer genau da, wo man gerade gehen will. Ein Slalom fürs Wochenende.'],
- ['Zwei Zahnbürsten','wohnung','','rare','zahn','Ein Glas, zwei Zahnbürsten. Die romantischste Wohnsituation ohne Platzbedarf.'],
- ['Schuhberg','wohnung','','common','schuhe','Am Eingang türmen sich 17 Paar Schuhe. Wohnt hier noch jemand oder nur Schuhe?'],
- ['Balkonpflanze','wohnung','','rare','pflanze','Die einzige Pflanze, die Dave noch nicht umgebracht hat. Sie hasst ihn trotzdem.'],
- ['Erster Kuss','paar','','legendary','kuss','Zwei Herzen, vier Lippen und null Plan. Es hat trotzdem geklappt, zum Glück für Dave.'],
- ['Erstes Date','paar','','rare','glaeser','Beide taten total entspannt. Beide hatten vorher dreimal das Outfit gewechselt.'],
- ['Erstes Ich liebe dich','paar','','legendary','liebe','Dave hat es gesagt, bevor er nachdenken konnte. Beste Entscheidung seines Lebens, rein zufällig.'],
- ['Händchenhalten','paar','','common','haende','Nach fünf Minuten schläft die Hand ein, aber losgelassen wird nicht. Das nennt man Hingabe.'],
- ['Kuscheln unter der Decke','paar','','common','decke','Der wärmste Ort der Welt, außer jemand zieht die Decke für sich allein weg.'],
- ['Bettdecken-Räuber','paar','','rare','bett','Nachts wird die Decke zur Beute. Dave schläft am Rand und träumt von Stoff.'],
- ['Kalte Füße','paar','','common','fuesse','Sasis Füße: unter der Decke kalt wie Gletscher. Dave: tapfer und sprachlos.'],
- ['Unsere Playlist','paar','','common','note','Songs, die nur wir verstehen und alle anderen falsch singen. Auch Dave.'],
- ['Jahrestag','paar','','epic','torte','Dave erinnert sich zuverlässig, dank Kalender, Wecker und drei Zetteln.'],
- ['Fernbedienung','paar','','common','fernbed','Wer sie hält, hat die Macht. Dave hält sie nur, wenn Sasi im Bad ist.'],
- ['Gute-Nacht-Kuss','paar','','rare','mond','Ohne ihn kein Schlaf. Mit ihm trotzdem noch zehn Minuten Gerede.'],
- ['Spontan-Umarmung','paar','','common','umarmung','Dauer: unbegrenzt. Grund: keiner. Wirkung: stärker als jeder Kaffee.'],
- ['Elefant','urlaub','Thailand','rare','elefant','Groß, grau und trotzdem besser im Rückwärtsparken als Dave. Respekt.'],
- ['Tuk-Tuk','urlaub','Thailand','common','tuktuk','Preis verhandelt, Fahrer entspannt, Dave leicht grün im Gesicht. Hauptsache Fahrtwind.'],
- ['Großglockner','urlaub','Österreich','legendary','glockner','Der höchste Berg Österreichs. Dave bewundert ihn am liebsten aus der Hütte mit Kaiserschmarrn.'],
- ['Wiener Schnitzel','urlaub','Österreich','common','schnitzel','Größer als der Teller und doppelt so knusprig wie Daves Ausreden.'],
- ['Ceylon-Tee','urlaub','Sri Lanka','common','mug','Heißgetränk mit Aussicht. Sasi trinkt, Dave pustet und tut sachkundig.',{liq:'#b8741f',cream:false,band:'#2f8f4f'}],
- ['Blauer Zug','urlaub','Sri Lanka','rare','zug','Schaukelt durch die Teefelder. Sasi schaut raus, Dave hält sich fest. Teamarbeit.'],
- ['Pizza','urlaub','Italien','common','pizza','Eine ganze Pizza, zwei Esser, ein Streit ums letzte Stück. Er verlor mit Würde.'],
- ['Gelato','urlaub','Italien','rare','eis','Drei Kugeln, null Reue. Nach der dritten schmilzt Dave schneller als das Eis.'],
- ['Paella','urlaub','Spanien','common','paella','Reis mit Meerblick. Dave behauptet, er mag Meeresfrüchte. Seine Gabel widerspricht.'],
- ['Flamenco','urlaub','Spanien','epic','gitarre','Sasi tanzt, Dave klatscht im falschen Takt. Man nennt das kulturellen Austausch.'],
- ['Pho','urlaub','Vietnam','common','pho','Frühstück, Mittagessen und Abendessen. Dave hat die Stäbchen gelernt, die Brühe gehört ihm nicht.'],
- ['Reishut','urlaub','Vietnam','rare','nonla','Schützt vor Sonne und Regen. Vor Daves Witzen leider nicht.'],
- ['Faultier','urlaub','Costa Rica','epic','faultier','Das Faultier hat es verstanden: nichts tun, aber mit Haltung. Dave nimmt Nachhilfe.'],
- ['Laubfrosch','urlaub','Costa Rica','common','frosch','Knallrot, riesige Augen, null Panik. Sasi ist gelassen, Dave fotografiert aus drei Metern.'],
- ['Reisterrassen','urlaub','Indonesien','rare','reis','Grüne Treppen bis zum Horizont. Dave zählt nach der zehnten die Stufen, dann die Schweißtropfen.'],
- ['Tempel auf Bali','urlaub','Indonesien','common','tempel','Mit Sarong, Blumen und viel Ruhe. Dave stolpert trotzdem, ganz traditionell.'],
- ['Prag','urlaub','Tschechien','epic','prag','Brücke, Burg und Türme. Der Spaziergang war romantisch, die Füße haben Beschwerde eingelegt.'],
- ['Pilsner','urlaub','Tschechien','common','mug','Ein halber Liter für Dave, ein Schluck für Sasi. Beide zufrieden, Dave mit Schaum auf der Nase.',{liq:'#e8b832',cream:true,band:'#8a5a3a'}],
- ['Dalapferd','urlaub','Schweden','common','dala','Rotes Holzpferd, klein und stur. Passt zu jemandem, den wir beide kennen.'],
- ['Zimtschnecke','urlaub','Schweden','rare','zimt','Fika heißt Kaffeepause mit Zimtschnecke und schlechtem Gewissen. Dave nimmt die zweite.'],
- ['Nyhavn','urlaub','Dänemark','rare','nyhavn','Bunte Häuser am Kanal. Sasi macht Fotos, Dave hält Jacke und Kaffee.'],
- ['Hygge','urlaub','Dänemark','common','kerze','Kerze, Decke, Tee. Dänen nennen es Lebenskunst, Dave nennt es Dienstagabend.'],
- ['Pierogi','urlaub','Polen','common','pierogi','Teigtaschen, die glücklich machen. Dave isst sechs und behauptet, es waren drei.'],
- ['Drache von Krakau','urlaub','Polen','epic','drache','Spuckt Feuer und bewacht die Stadt. Dave spuckt höchstens Krümel.'],
- ['Eiffelturm','urlaub','Frankreich','legendary','eiffel','Der Turm der Liebe. Sasi staunt, Dave rechnet nach, wie viele Stufen das waren.'],
- ['Croissant','urlaub','Frankreich','common','croissant','Buttrig, knusprig und in drei Bissen weg. Dave nennt es Frühstück, Sasi Gedächtnisverlust.'],
- ['Christkindlmarkt','advent','','common','stall','Punsch zum Aufwärmen, Maroni zum Verbrennen. Dave hat beides geschafft.'],
- ['Adventkranz','advent','','common','kranz','Vier Kerzen, vier Sonntage, null Feuerlöscher. Dave schaut trotzdem zweimal nach.'],
- ['Lebkuchenherz','advent','','common','herz','Steht „Für Sasi“ drauf. Wurde auf dem Heimweg nur leicht angeknabbert.'],
- ['Maroni','advent','','common','maroni','Heiß, süß und gefährlich für Finger. Dave isst sie vorsichtig und mit Handschuhen.'],
- ['Krampus','advent','','rare','krampus','Kommt am 5. Dezember und weiß, wer brav war. Dave hofft auf mildernde Umstände.'],
- ['Stern der Krippe','advent','','legendary','stern','Leuchtet heller als Daves Geduld beim Geschenkeeinpacken.']
+ ["Unser Haus","haus","","epic","haus","Zwei Leute, ein Haus & verdammt viele Erinnerungen."],
+ ["Briefkasten","haus","","common","mailbox","Zwei Namen am Briefkasten. Seine Post: Werbung. Ihre Post: Pakete."],
+ ["Spülmaschine","haus","","common","teller","Man bräuchte zwei um niemals die Spülmaschine ausräumen zu müssen."],
+ ["Badezimmer unten","haus","","rare","bath","Die Dusche: \"Warum benutzt ihr mich nie ?\"."],
+ ["Kamin","haus","","rare","kamin","Knistert romantisch und macht das Wohnzimmer kuschlig."],
+ ["Hof","haus","","common","grill","Im Sommer Grillparadies, im Dezember Eisfach mit Aussicht. Dave grillt trotzdem, mit Mütze."],
+ ["Die Mini-Wohnung","wohnung","","epic","mini","Schlafen, kochen und leben im selben Raum. Man nennt das Nähe, nicht Platzmangel."],
+ ["Sofa mit Bettfunktion","wohnung","","common","sofa","Tagsüber Couch, nachts Bett, morgens Rückenschmerzen. Ein Allrounder mit Charakter."],
+ ["Kühlschrank","wohnung","","common","fridge","Immer für eine Scheibe Käse gut."],
+ ["Zwei Zahnbürsten","wohnung","","rare","zahn","Ein Glas, zwei Zahnbürsten. Die romantischste Wohnsituation ohne Platzbedarf."],
+ ["Schuhberg","wohnung","","common","schuhe","Am Eingang türmen sich 17 Paar Schuhe. Wohnt hier noch jemand oder nur Schuhe?"],
+ ["Balkonpflanze","wohnung","","rare","pflanze","Die einzige Pflanze, die Sasi noch nicht umgebracht hat."],
+ ["Erster Kuss","paar","","legendary","kuss","Zwei Herzen, vier Lippen und null Plan. Es hat trotzdem geklappt, zum Glück für Dave."],
+ ["Erstes Date","paar","","rare","glaeser","Dave aufgeregt und Sasi total entspannt. Eisbrecher ist immer eine kleine Führung durch das Haus."],
+ ["Erstes Ich liebe dich","paar","","legendary","liebe","Dave hat es gesagt, bevor er nachdenken konnte. Beste Entscheidung seines Lebens, rein zufällig."],
+ ["Händchenhalten","paar","","common","haende","Nach fünf Minuten schläft die Hand ein, aber losgelassen wird nicht. Das nennt man Hingabe."],
+ ["Kuscheln unter der Decke","paar","","common","decke","Der wärmste Ort der Welt, außer jemand zieht die Decke für sich allein weg."],
+ ["Bettdecken-Räuber","paar","","rare","bett","Nachts wird die Decke zur Beute. Dave schläft von einer gemeinsamen Decke."],
+ ["Kalte Füße","paar","","common","fuesse","Sasis Füße: unter der Decke kalt wie Gletscher. Dave: tapfer und sprachlos."],
+ ["Unsere Playlist","paar","","common","note","Songs, die nur wir verstehen und Dave trotzdem falsch singt."],
+ ["Jahrestag","paar","","epic","torte","Dave erinnert sich zuverlässig, dank Kalender, Wecker und drei Zetteln."],
+ ["Fernbedienung","paar","","common","fernbed","Wer sie hält, hat die Macht. Dave hält sie nur, wenn Sasi im Bad ist."],
+ ["Gute-Nacht-Kuss","paar","","rare","mond","Ohne ihn kein Schlaf. Mit ihm trotzdem noch zehn Minuten Gerede."],
+ ["Spontan-Umarmung","paar","","common","umarmung","Dauer: unbegrenzt. Grund: keiner. Wirkung: stärker als jeder Kaffee."],
+ ["Elefant","urlaub","Thailand","rare","elefant","Groß, grau und trotzdem extrem süß."],
+ ["Roller","urlaub","Thailand","common","emo","Immer mit festem Schuhwerk unterwegs.",{e:"🛵",a:"🌴"}],
+ ["Großglockner","urlaub","Österreich","legendary","glockner","Der höchste Berg Österreichs. Dave & Sasi bewundert ihn am liebsten aus der Hütte mit Kaiserschmarrn."],
+ ["Wiener Schnitzel","urlaub","Österreich","common","schnitzel","Größer als der Teller und wow die reden hier so schön :P."],
+ ["Ceylon-Tee","urlaub","Sri Lanka","common","mug","Heißgetränk mit Aussicht. Sasi trinkt, Dave pustet und tut sachkundig.",{liq:'#b8741f',cream:false,band:'#2f8f4f'}],
+ ["Tuk Tuk","urlaub","Sri Lanka","rare","tuktuk","Schaukelt durch die Teefelder. Sasi und Dave sitzen gemütlich"],
+ ["Pizza","urlaub","Italien","common","pizza","Eine ganze Pizza, zwei Esser, ganz viel Liebe. Aber Daves Pizzen sind die Besten"],
+ ["Gelato","urlaub","Italien","rare","eis","Drei Kugeln, null Reue. Hoffentlich gibt es Nutella."],
+ ["Paella","urlaub","Mallorca","common","paella","Reis mit Meerblick. Hoffentlich sind die Garnelen ohne Schale."],
+ ["Banh Mi","urlaub","Vietnam","epic","emo","Subway am anderen Ende der Welt.",{e:"🥖",a:"✨"}],
+ ["Pho","urlaub","Vietnam","common","pho","Frühstück, Mittagessen und Abendessen. Dave nimmt immer Pho."],
+ ["Reishut","urlaub","Vietnam","rare","nonla","Schützt vor Sonne und Regen. Vor Daves Witzen leider nicht."],
+ ["Faultier","urlaub","Costa Rica","epic","faultier","Das Faultier hat es verstanden: nichts tun, aber mit Haltung. Dave nimmt Nachhilfe."],
+ ["Laubfrosch","urlaub","Costa Rica","common","frosch","Knallrot, riesige Augen, null Panik. Sasi ist gelassen, Dave fotografiert aus drei Metern."],
+ ["Reisterrassen","urlaub","Indonesien","rare","reis","Grüne Treppen bis zum Horizont. Einfach wunderschön."],
+ ["Tempel auf Bali","urlaub","Indonesien","common","tempel","Mit Sarong, Blumen und viel Ruhe. Wir sind jetzt wieder ganz schön sauber und rein."],
+ ["Gulasch","urlaub","Tschechien","epic","emo","1 ganzes Brot für eine Person ?! Schaffen wir locker.",{e:"🍲",a:"🍞"}],
+ ["Pilsner","urlaub","Tschechien","common","mug","Ein halber Liter für Dave, ein Schluck für Sasi. Beide zufrieden, Dave mit Schaum auf der Nase.",{liq:'#e8b832',cream:true,band:'#8a5a3a'}],
+ ["Dalapferd","urlaub","Schweden","common","dala","Rotes Holzpferd, klein und stur. Schweden ist nicht nur IKEA."],
+ ["Zimtschnecke","urlaub","Schweden","rare","zimt","Fika heißt Kaffeepause mit Zimtschnecke und Freunden. Dave & Sasi essen gleich 2."],
+ ["Zapiekanka","urlaub","Polen","rare","emo","Ist es etwas zu essen oder doch eine Stadt ?.",{e:"🥪",a:"✨"}],
+ ["Kluski","urlaub","Polen","common","emo","Man kann locker 24 davon essen, danach kann man sich aber nicht mehr bewegen. Chris ist kein Fan davon.",{e:"🍝",a:"✨"}],
+ ["Pierogi","urlaub","Polen","common","pierogi","Teigtaschen, die glücklich machen. Dave isst sechs und behauptet, es waren drei."],
+ ["Drache von Krakau","urlaub","Polen","epic","drache","Spuckt Feuer und bewacht die Stadt. Für mehr Infos bitte Arthur fragen."],
+ ["Paris Charles de Gaulle Airport","urlaub","Frankreich","legendary","emo","WIE KOMMEN WIR HIER RAUS?!.",{e:"✈️",a:"❓"}],
+ ["Croissant","urlaub","Frankreich","common","croissant","Buttrig, knusprig und in drei Bissen weg."],
+ ["Christkindlmarkt","advent","","common","stall","Punsch zum Aufwärmen, Amaretto für die Stimmung. Davon haben wir genug."],
+ ["Adventkranz","advent","","common","kranz","Vier Kerzen, vier Sonntage, null Feuerlöscher. Sasi wurde kreativ."],
+ ["Lebkuchenherz","advent","","common","herz","Steht „Ich Liebe dich“ drauf. Wurde auf dem Heimweg nur leicht angeknabbert. Im Dirndl sieht die Sasi einfach wundervoll aus <3"],
+ ["Maroni","advent","","common","maroni","Heiß, süß und gefährlich für Finger. Wir sind beide keine wirklichen Fans davon."],
+ ["Krampus","advent","","rare","krampus","Kommt am 5. Dezember und weiß, wer brav war. Wir finden es aber auch gut unartig zu sein :P ."],
+ ["Stern der Krippe","advent","","legendary","stern","Leuchtet heller als die Chance auf Urlaubstage am Ende des Jahres."],
+ ["Tempel-Besuch","urlaub","Thailand","common","emo","Schuhe aus, Schultern bedeckt, Ruhe an. Selten war es so friedlich.",{e:"🛕",a:"🪷"}],
+ ["Mango Sticky Rice","urlaub","Thailand","rare","emo","Das Dessert, bei dem niemand teilen will. Wir haben es trotzdem versucht.",{e:"🥭",a:"🍚"}],
+ ["Longtail-Boot","urlaub","Thailand","epic","emo","Laut, wackelig, wunderschön. Genau so muss ein Abenteuer sein.",{e:"🛶",a:"🌊"}],
+ ["Kaiserschmarrn","urlaub","Österreich","common","emo","Zerrissen und trotzdem perfekt. Ein Motto fürs Leben.",{e:"🥞",a:"🍒"}],
+ ["Bergsee","urlaub","Österreich","rare","emo","Kristallklar und eiskalt. Rein geht man nur einmal, raus sehr schnell.",{e:"🏞️",a:"❄️"}],
+ ["Blauer Zug","urlaub","Sri Lanka","epic","emo","Hängt halb aus der Tür, wackelt durch die Berge. Sicherheitsvorschriften sind ein Vorschlag.",{e:"🚆",a:"🍃"}],
+ ["Sigiriya","urlaub","Sri Lanka","epic","emo","1200 Stufen auf einen Felsen. Die Aussicht war es wert, die Beine sind noch beleidigt.",{e:"⛰️",a:"🦁"}],
+ ["Teefelder","urlaub","Sri Lanka","rare","emo","Grün, so weit das Auge reicht. Danach ist man wach, auch ohne Kaffee.",{e:"🍃",a:"☕"}],
+ ["Espresso","urlaub","Italien","common","emo","Einmal im Stehen, kurz und stark. Und dann gleich noch einer.",{e:"☕",a:"✨"}],
+ ["Muscheln","urlaub","Italien","common","emo","Frisch, salzig und mit Meerblick. Nach der ersten Portion kam gleich die zweite.",{e:"🦪",a:"🍋"}],
+ ["Lago Maggiore","urlaub","Italien","rare","emo","Berge, Wasser und Ruhe. Ein See wie aus dem Bilderbuch.",{e:"🏔️",a:"⛵"}],
+ ["Strandclub","urlaub","Mallorca","rare","emo","Liegen, Musik und ein Getränk mit Schirmchen. Erholung auf Mallorca-Art.",{e:"🏖️",a:"🍹"}],
+ ["Sangria-Eimer","urlaub","Mallorca","common","emo","Mit zwei Strohhalmen und null Reue. Die Rechnung kam später.",{e:"🍷",a:"🍊"}],
+ ["Megapark","urlaub","Mallorca","epic","emo","Mallorca im Partymodus: Musik, Menschen und Lichter bis spät in die Nacht.",{e:"🎧",a:"🎉"}],
+ ["Bierkönig","urlaub","Mallorca","epic","emo","Das Wohnzimmer von Mallorca: Musik, Eimer und gute Laune bis zum Morgen.",{e:"🍺",a:"👑"}],
+ ["Sonnenbrand","urlaub","Mallorca","common","emo","Auf der Nase, auf den Schultern, am Rücken. Sonnencreme war doch eine gute Idee.",{e:"☀️",a:"🧴"}],
+ ["Party bis Sonnenaufgang","urlaub","Mallorca","epic","emo","Wir wollten nur kurz raus. Dann wurde es hell. Wir wurden nicht klüger.",{e:"🌅",a:"🪩"}],
+ ["Poolliege","urlaub","Mallorca","common","emo","Wer zuerst aufsteht, belegt sie mit Handtuch. Ein Wettlauf mit Tradition.",{e:"🏊",a:"🕶️"}],
+ ["Mallorca-Tanzfläche","urlaub","Mallorca","rare","emo","Die Musik laut, die Schuhe kaputt, die Laune bestens.",{e:"🕺",a:"🪩"}],
+ ["Moped-Chaos","urlaub","Vietnam","epic","emo","Eine Straße überqueren heißt: langsam gehen und fest daran glauben.",{e:"🛵",a:"💨"}],
+ ["Vietnam-Kaffee","urlaub","Vietnam","rare","emo","Mit Kondensmilch, süß und stark. Der beste Kaffee, den wir je hatten.",{e:"☕",a:"🧊"}],
+ ["Hoi An","urlaub","Vietnam","rare","emo","Hunderte Lichter am Fluss, trotz Überschwemmung. Es war trotzdem wunderschön.",{e:"🏮",a:"🌊"}],
+ ["Vulkan","urlaub","Costa Rica","epic","emo","Er war wirklich gigantisch.",{e:"🌋",a:"🔥"}],
+ ["Tukan","urlaub","Costa Rica","common","emo","Einer von vielen Vögeln, die wir gesehen haben.",{e:"🦜",a:"🌿"}],
+ ["Pura Vida","urlaub","Costa Rica","rare","emo","Das Lebensmotto des Landes: Alles locker, alles gut. Es geht unter die Haut.",{e:"🌴",a:"🌺"}],
+ ["Roller auf Bali","urlaub","Indonesien","common","emo","Der Fahrtwind ist toll, die Schlaglöcher ehrlich gesagt weniger.",{e:"🛵",a:"🌺"}],
+ ["Wasserfall","urlaub","Indonesien","rare","emo","Das Wasser ist kalt, das Foto perfekt, das Handy zum Glück noch trocken.",{e:"💦",a:"🌿"}],
+ ["Sonnenuntergang am Strand","urlaub","Indonesien","epic","emo","Der Himmel macht Kitsch, und wir haben nichts dagegen.",{e:"🌇",a:"🌴"}],
+ ["Karlsbader Oblaten","urlaub","Tschechien","common","emo","Dünn, rund, süß. Man isst eine und kauft sofort die nächste Packung.",{e:"🧇",a:"✨"}],
+ ["Heilquellen-Kolonnade","urlaub","Tschechien","rare","emo","Das Wasser schmeckt nach Eisen und Mut. Wir haben es tapfer getrunken.",{e:"⛲",a:"🏛️"}],
+ ["Becherovka","urlaub","Tschechien","rare","emo","Ein Kräuterlikör für alle Fälle. Wenn nicht Medizin, dann zumindest Stimmung.",{e:"🥃",a:"🌿"}],
+ ["Pilsner Urquell Brauerei","urlaub","Tschechien","epic","emo","Hier wurde das Bier erfunden, das alle kennen. Eine Verkostung gehört zur Pflicht.",{e:"🍻",a:"🏭"}],
+ ["Böhmische Knödel","urlaub","Tschechien","common","emo","Schwer wie Steine, glücklich wie Weihnachten.",{e:"🥟",a:"🍖"}],
+ ["Elch","urlaub","Schweden","rare","emo","Die Schilder warnen vor ihnen. Wir haben keinen gesehen. Wir glauben es trotzdem.",{e:"🫎",a:"🌲"}],
+ ["Mittsommer","urlaub","Schweden","epic","emo","Blumenkränze, Tanz um die Stange und Sonne bis spät in die Nacht.",{e:"💐",a:"☀️"}],
+ ["Köttbullar","urlaub","Schweden","common","emo","Gibt es nicht nur im Möbelhaus. Und hier schmecken sie noch besser.",{e:"🧆",a:"🫐"}],
+ ["Elektroautos","urlaub","Schweden","rare","emo","Hier haben wir die Liebe zu Elektroautos gefunden. Leise, schnell und überall zum Laden.",{e:"🚗",a:"⚡"}],
+ ["Outdoor-Whirlpool bei minus 20 Grad","urlaub","Schweden","epic","emo","Draußen eiskalt, im Wasser herrlich warm. Verrückt und unvergesslich.",{e:"♨️",a:"❄️"}],
+ ["Krakauer Markt","urlaub","Polen","rare","emo","Der größte Marktplatz weit und breit. Wir waren nur kurz da und trotzdem satt.",{e:"🏛️",a:"🛍️"}],
+ ["Wawel","urlaub","Polen","common","emo","Ein Schloss mit Drachenhöhle. Der Drache hat keine Miete gezahlt.",{e:"🏰",a:"🐉"}],
+ ["Helikopterflug","urlaub","New York","legendary","emo","Manhattan von oben, Wolkenkratzer unter uns und das Herz ganz oben. Ein Moment für immer.",{e:"🚁",a:"🗽"}],
+ ["1-Dollar-Pizza","urlaub","New York","common","emo","Eine Scheibe für einen Dollar, heiß, fettig und im Stehen gegessen. Besser geht es nicht.",{e:"🍕",a:"💵"}],
+ ["Familien-Roadtrip","urlaub","Frankreich","rare","emo","Alle im Auto, alle mit Meinung. Das Navi hat am Ende nachgegeben.",{e:"🚐",a:"👨‍👩‍👧"}],
+ ["Familienessen","urlaub","Frankreich","common","emo","Lange Tafel, viel Käse, noch mehr Gespräche. Wir waren satt und glücklich.",{e:"🧀",a:"🍷"}],
+ ["Baguette","urlaub","Frankreich","common","emo","Unter dem Arm getragen und schon halb aufgegessen. Eine Tradition.",{e:"🥖",a:"🇫🇷"}],
+ ["Liebesbrief","paar","","rare","emo","Handgeschrieben, drei Rechtschreibfehler, hundert Prozent ernst gemeint.",{e:"💌",a:"✍️"}],
+ ["Zusammen einschlafen","paar","","common","emo","Wer zuerst einschläft, verliert. Aber verlieren fühlt sich hier gut an.",{e:"😴",a:"🌙"}],
+ ["Gute-Morgen-Kuss","paar","","common","emo","Mit Augenringen und Mundgeruch und trotzdem der beste Start in den Tag.",{e:"☀️",a:"💋"}],
+ ["Lieblingspullover","paar","","rare","emo","Gehört eigentlich dir. Trage ich aber. Das Gesetz gilt seit Tag eins.",{e:"🧥",a:"💗"}],
+ ["Liebesnachricht","paar","","common","emo","Zehn Wörter und ein Herz, und der Arbeitstag ist gerettet.",{e:"📱",a:"💬"}],
+ ["Streit um nichts","paar","","rare","emo","Um den Abwasch. Gewonnen hat keiner, den Abwasch hat trotzdem jemand gemacht.",{e:"🍽️",a:"💢"}],
+ ["Versöhnung","paar","","epic","emo","Das Beste am Streit. Dazu ein Schokokeks, und alles ist wieder gut.",{e:"🍪",a:"🤝"}],
+ ["Zwei Herzen","paar","","common","emo","Zwei Herzen, ein Takt. Meistens jedenfalls.",{e:"💞",a:"✨"}],
+ ["Kopf auf der Schulter","paar","","common","emo","Die bequemste Stelle der Welt, solange niemand niesen muss.",{e:"🥰",a:"💭"}],
+ ["Tanz in der Küche","paar","","rare","emo","Ohne Musik, ohne Plan, mit Kochlöffel als Mikrofon.",{e:"💃",a:"🥄"}],
+ ["Erste gemeinsame Nacht","paar","","epic","emo","Beide taten total cool. Beide hatten Herzklopfen für drei.",{e:"🌙",a:"⭐"}],
+ ["Ringe","paar","","legendary","emo","Zwei kleine Kreise, die alles bedeuten. Schön, wenn sie passen und nicht verloren gehen.",{e:"💍",a:"✨"}],
+ ["Gemeinsame Zukunft","paar","","legendary","emo","Ein Haus, ein Sofa, zwei Menschen und ganz viel Plan. Wir bleiben dran.",{e:"🏡",a:"🌈"}],
+ ["Liebesschloss","paar","","epic","emo","Zwei Namen, ein Schloss, ein Schlüssel im Fluss. Hoffentlich war das Schloss echt.",{e:"🔐",a:"🌉"}],
+ ["Überraschungsabend","paar","","rare","emo","Alles geplant, nichts verraten. Und es hat tatsächlich geklappt.",{e:"🎁",a:"🕯️"}],
+ ["Du bist mein Lieblingsmensch","paar","","epic","emo","Das steht jetzt hier schwarz auf weiß. Bitte nicht wieder vergessen.",{e:"🫶",a:"💖"}],
+ ["Immer wieder du","paar","","legendary","emo","Wenn wir nochmal von vorne anfangen dürften, würden wir wieder dich nehmen.",{e:"♾️",a:"❤️"}],
+ ["Heiratsantrag-Fantasie","paar","","epic","emo","Noch kein Termin, aber die Gedanken sind schon da. Leise, aber deutlich.",{e:"👰",a:"🤵"}],
+ ["Roadtrip","erlebnis","","rare","emo","Playlist an, Snacks raus, Navi streikt. Wir sind trotzdem angekommen.",{e:"🚗",a:"🗺️"}],
+ ["Koffer packen","erlebnis","","common","emo","Einer packt in einer Stunde, der andere in drei Minuten. Wer hat wohl mehr vergessen?",{e:"🧳",a:"👕"}],
+ ["Flughafen um 4 Uhr","erlebnis","","common","emo","Zu früh, zu müde, zu viele Kaffees. Aber der Urlaub wartet.",{e:"🛫",a:"🥱"}],
+ ["Zeltplatz","erlebnis","","rare","emo","Das Zelt steht, die Stimmung ist bestens. Draußen schlafen kann richtig schön sein.",{e:"⛺",a:"🔥"}],
+ ["Wanderung","erlebnis","","common","emo","Nur noch ein Hügel. Das sagt man seit drei Hügeln.",{e:"🥾",a:"⛰️"}],
+ ["Spieleabend","erlebnis","","rare","emo","Wir spielen fair. Zumindest bis jemand anfängt zu verlieren.",{e:"🎲",a:"🃏"}],
+ ["Kochen zu zweit","erlebnis","","common","emo","Zwei Köche, eine Küche, vier Meinungen. Das Essen schmeckt trotzdem.",{e:"🍳",a:"🧂"}],
+ ["Filmabend","erlebnis","","common","emo","Einer schläft ein, der andere schaut den Film. Dann wird getauscht.",{e:"🍿",a:"🎬"}],
+ ["Serienmarathon","erlebnis","","rare","emo","Nur noch eine Folge. Das war vor sechs Folgen.",{e:"📺",a:"🛋️"}],
+ ["Schwimmen im Meer","erlebnis","","rare","emo","Salz auf der Haut und Sonne im Gesicht. Nur das Wasser ist kälter als gedacht.",{e:"🌊",a:"🏊"}],
+ ["Sonnenaufgang","erlebnis","","epic","emo","Der Wecker klingelte um 5 Uhr. Wir haben ihn kurz gehasst. Dann war es schön.",{e:"🌄",a:"☀️"}],
+ ["Fotoautomat","erlebnis","","rare","emo","Vier Bilder, vier Grimassen. Zwei davon sind sogar brauchbar.",{e:"📸",a:"😜"}],
+ ["Picknick","erlebnis","","common","emo","Die Decke liegt, der Wein steht, die Ameisen sind schon da.",{e:"🧺",a:"🐜"}],
+ ["Gewitter","erlebnis","","rare","emo","Draußen Blitz und Donner, drinnen Kerzen und Decke. Ein geheimer Lieblingsmoment.",{e:"⛈️",a:"🕯️"}],
+ ["Verlaufen","erlebnis","","rare","emo","Das Navi sagt: Sie sind da. Wir sind aber nirgends.",{e:"🧭",a:"❓"}],
+ ["Pizza-Abend","erlebnis","","common","emo","Selbstgemacht, krumm und schief. Aber die eigene ist immer die schönste.",{e:"🍕",a:"👩‍🍳"}],
+ ["Sido-Konzert","erlebnis","","epic","emo","Laut, derb, Gänsehaut. Man kann mehr Texte, als man zugeben möchte.",{e:"🎤",a:"🔥"}],
+ ["Sarah-Connor-Konzert","erlebnis","","epic","emo","Taschentuch raus, Stimme weg. Ich habe nur was im Auge.",{e:"🎶",a:"💧"}],
+ ["Kool-Savas-Konzert","erlebnis","","epic","emo","Bass im Bauch, Hände in der Luft. Die Nachbarn hören es noch heute.",{e:"🔊",a:"🙌"}],
+ ["Glücksgefühle Festival","erlebnis","","legendary","emo","Drei Tage Musik, Sonne und Staub. Der Name sagt schon alles.",{e:"🎪",a:"🌈"}],
+ ["Konzert-Becher","erlebnis","","common","emo","Der Becher, der nie zurückgegeben wurde. Er steht im Schrank und erinnert an die Nacht.",{e:"🥤",a:"🎵"}],
+ ["Wohnzimmer","haus","","common","emo","Hier wird gewohnt, gestritten, gelacht und gegessen. Alles gleichzeitig.",{e:"🛋️",a:"📺"}],
+ ["Küche","haus","","common","emo","Zwei Leute, ein Herd, drei Meinungen zum Salz.",{e:"🍽️",a:"🧂"}],
+ ["Schlafzimmer","haus","","rare","emo","Endlich Platz für ein großes Bett. Quer schlafen geht jetzt auch.",{e:"🛏️",a:"💤"}],
+ ["Garten","haus","","common","emo","Der eine macht Pläne, der andere Blumen. Die Blumen leben noch.",{e:"🌻",a:"🪴"}],
+ ["Dachboden","haus","","common","emo","Hier verstauben unsere Erinnerungen und ein paar Kartons.",{e:"📦",a:"🕸️"}],
+ ["Haustür","haus","","epic","emo","Dahinter wartet das Zuhause, das wir uns gekauft haben. Ja, wirklich gekauft.",{e:"🚪",a:"🔑"}],
+ ["Besichtigung","hauskauf","","common","emo","Wir taten total cool. Innerlich haben wir schon die Möbel gestellt.",{e:"🏠",a:"👀"}],
+ ["Bank-Termin","hauskauf","","rare","emo","Viele Zahlen, viele Unterschriften, ein sehr freundlicher Berater mit schnellen Händen.",{e:"🏦",a:"📑"}],
+ ["Notartermin","hauskauf","","epic","emo","Zwei Stunden Vorlesen, ein Kuli und ein Moment, in dem man kurz Schwindel bekommt.",{e:"✒️",a:"📜"}],
+ ["Kreditvertrag","hauskauf","","rare","emo","Lang, ernst und mit Zahlen, die man lieber nicht zu oft anschaut.",{e:"📄",a:"💶"}],
+ ["Schlüsselübergabe","hauskauf","","legendary","emo","Ein Schlüsselbund, und plötzlich gehört uns eine Tür. Wir haben sie zehnmal auf- und zugemacht.",{e:"🔑",a:"🏡"}],
+ ["Erster Abend im Haus","hauskauf","","epic","emo","Kein Sofa, keine Lampe, nur wir und eine Pizza auf dem Boden. Perfekt.",{e:"🍕",a:"🕯️"}],
+ ["Umzugskartons","hauskauf","","common","emo","Hundert Kartons, vierzig davon beschriftet, zwei davon mit Inhalt, den wir suchen.",{e:"📦",a:"🚚"}],
+ ["Umzugshelfer","hauskauf","","rare","emo","Freunde mit Muskeln und Bier. Ohne euch stünde das Sofa noch auf der Straße.",{e:"💪",a:"🍺"}],
+ ["Einweihung","hauskauf","","epic","emo","Alle kommen, alle essen, alle gucken in jeden Raum. Wir sind trotzdem stolz.",{e:"🥂",a:"🏠"}],
+ ["Nachbarn kennenlernen","hauskauf","","common","emo","Freundlich, neugierig und mit guten Tipps. Hoffentlich mögen sie auch unsere Musik.",{e:"👋",a:"🏘️"}],
+ ["Baumarkt","reno","","common","emo","Wir wollten nur Schrauben. Wir kamen mit einem Einkaufswagen voller Pläne wieder raus.",{e:"🛒",a:"🔩"}],
+ ["Farbe aussuchen","reno","","common","emo","Weiß, Altweiß, Cremeweiß, Naturweiß. Am Ende sieht man den Unterschied sowieso nicht.",{e:"🎨",a:"🪣"}],
+ ["Tapezieren","reno","","rare","emo","Bahn für Bahn wird es schöner. Am Ende sieht der Raum aus wie neu.",{e:"🧻",a:"🖌️"}],
+ ["Bohrmaschine","reno","","rare","emo","Werkzeug in der Hand und das Gefühl, alles zu können. Die Wand hat es überlebt.",{e:"🪛",a:"🧱"}],
+ ["Staubwolke","reno","","common","emo","Alles ist grau, die Haare auch, aber der Raum wird schön.",{e:"🌫️",a:"🧹"}],
+ ["Lampen selbst anschließen","reno","","rare","emo","Kabel, Klemmen und ein bisschen Mut. Dann geht tatsächlich das Licht an.",{e:"💡",a:"🔌"}],
+ ["Brotzeit auf der Baustelle","reno","","common","emo","Die Semmel hat Farbspritzer, der Kaffee Staub, die Stimmung Hoffnung.",{e:"🥨",a:"☕"}],
+ ["Möbel aufbauen","reno","","rare","emo","Die Anleitung ist ein Bild. Das Bild ist ein Rätsel. Zwei Schrauben bleiben übrig.",{e:"🪑",a:"🔧"}],
+ ["Der erste Nagel","reno","","epic","emo","Ein Bild hängt an der Wand. Ab jetzt ist es offiziell unser Haus.",{e:"🔨",a:"🖼️"}],
+ ["Fertiger Raum","reno","","legendary","emo","Alles steht, alles glänzt, und wir sitzen mittendrin. Die Arbeit hat sich gelohnt.",{e:"✨",a:"🛋️"}],
+ ["Glühwein","advent","","common","emo","Warm, süß, gefährlich. Die zweite Tasse ist immer ein Fehler.",{e:"🍷",a:"🍊"}],
+ ["Plätzchen backen","advent","","rare","emo","Die Hälfte wird gegessen, bevor sie fertig sind. Das gehört dazu.",{e:"🍪",a:"⭐"}],
+ ["Weihnachtsbaum","advent","","rare","emo","Zu groß, zu schief, zu schön. Die Nadeln sind trotzdem überall.",{e:"🎄",a:"🎁"}],
+ ["Schneemann","advent","","common","emo","Mit Karotte und Mütze. Er hält nur, bis die Sonne rauskommt.",{e:"☃️",a:"❄️"}],
+ ["Adventskalender","advent","","rare","emo","Türchen auf, Schokolade raus. Zwei auf einmal ist verboten, aber verlockend.",{e:"📅",a:"🍫"}],
+ ["Lichterkette","advent","","common","emo","Jedes Jahr verheddert. Jedes Jahr gleich schön.",{e:"✨",a:"🎄"}],
+ ["Heiligabend","advent","","epic","emo","Alle sind da, alle sind laut, und heimlich sind alle gerührt.",{e:"🎅",a:"🎁"}],
+ ["Silvester","advent","","epic","emo","Sekt, Raketen, gute Vorsätze. Die letzten halten bis Januar, manchmal.",{e:"🎆",a:"🥂"}],
+ ["Winterspaziergang","advent","","common","emo","Handschuhe, Atem, Schnee. Man spürt die Nase nicht mehr, aber das Herz schon.",{e:"🧣",a:"❄️"}],
+ ["Unser erstes Foto","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
+ ["Erstes Date","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Beste Urlaubsfoto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Lachen bis zum Umfallen","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Kuss-Foto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Bergfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Strandfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Dave und Sasi in Tracht","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Weihnachtsfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Verrücktes Foto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Selfie-Fail","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto mit Freunden","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Konzertfoto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Kuschelfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Essensfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Sonnenuntergangs-Foto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto vom Anfang","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto im Schnee","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Fotoautomat-Streifen","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto mit dem Haus","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto vom Zug oder Flieger","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Zufallsfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto zum Rahmen","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
+ ["Liebstes Foto von Sasi","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Liebstes Foto von Dave","foto","","epic","emo","",{e:"📷",a:"❤️"}],
 ];
 const CATS={
   haus:{label:'Haus',color:'#ffb86b',sky:['#2a1a2e','#c9704a']},
   wohnung:{label:'Wohnung',color:'#9ad0ff',sky:['#14243f','#4a7ab0']},
   paar:{label:'Pärchen',color:'#ff7a9a',sky:['#2b0f24','#b83a6a']},
   urlaub:{label:'Urlaub',color:'#6fe0c8',sky:['#0b2a3a','#2f9fb8']},
+  erlebnis:{label:'Erlebnis',color:'#ffd25a',sky:['#1f1238','#8a4ab8']},
+  hauskauf:{label:'Hauskauf',color:'#ffb86b',sky:['#10264a','#3a78c8']},
+  reno:{label:'Renovierung',color:'#f2b84b',sky:['#2a2418','#8a7a4a']},
   advent:{label:'Advent',color:'#ff6a78',sky:['#2b0f1c','#9a2f44']},
+  foto:{label:'Foto',color:'#ffffff',sky:['#1a2438','#5a6f8a']},
   geschenk:{label:'Geschenk',color:'#ffd25a',sky:['#0f2238','#2d5384']}
 };
-const SUBSKY={'Thailand':['#0b2a3a','#f2a05a'],'Österreich':['#12264a','#5b86c9'],'Sri Lanka':['#0e2f2a','#5ab36a'],'Italien':['#2a1030','#e8805a'],'Spanien':['#3a1410','#f2a03a'],'Vietnam':['#0e2a1f','#c8b84a'],'Costa Rica':['#06281f','#3fae6a'],'Indonesien':['#0a2a40','#f28a6a'],'Tschechien':['#1a1a3a','#8a7ab0'],'Schweden':['#0a2040','#4a90c8'],'Dänemark':['#12263f','#d86a6a'],'Polen':['#1a1a2e','#b86a7a'],'Frankreich':['#1a1f4a','#e08aa0']};
+const SUBSKY={'Thailand':['#0b2a3a','#f2a05a'],'Österreich':['#12264a','#5b86c9'],'Sri Lanka':['#0e2f2a','#5ab36a'],'Italien':['#2a1030','#e8805a'],'Mallorca':['#3a1030','#ff8a4a'],'Spanien':['#3a1410','#f2a03a'],'Vietnam':['#0e2a1f','#c8b84a'],'Costa Rica':['#06281f','#3fae6a'],'Indonesien':['#0a2a40','#f28a6a'],'Tschechien':['#1a1a3a','#8a7ab0'],'Schweden':['#0a2040','#4a90c8'],'Polen':['#1a1a2e','#b86a7a'],'New York':['#10142e','#e0a04a'],'Frankreich':['#1a1f4a','#e08aa0']};
 const RAR={
   common:{label:'Gewöhnlich',weight:55,stars:1},
   rare:{label:'Selten',weight:28,stars:2},
@@ -428,7 +622,8 @@ const RAR={
   legendary:{label:'Legendär',weight:4,stars:4}
 };
 const RAR_ORDER=['common','rare','epic','legendary'];
-const COLLECT=COLLECT_DATA.map((r,i)=>({kind:'c',id:i+1,name:r[0],cat:r[1],sub:r[2],rarity:r[3],hero:r[4],text:r[5],hp:r[6]||{}}));
+let PH=0;
+const COLLECT=COLLECT_DATA.map((r,i)=>({kind:'c',id:i+1,name:r[0],cat:r[1],sub:r[2],rarity:r[3],hero:r[4],text:r[5],hp:r[6]||{},photo:r[1]==='foto'?'fotos/foto'+String(++PH).padStart(2,'0')+'.jpg':''}));
 const GIFTS=GIFT_DATA.map((r,i)=>({kind:'g',day:i+1,name:r[0],text:r[1],rarity:r[2],hero:r[3],hp:r[4]||{}}));
 const DAYS=GIFTS.map(g=>g.day);
 
@@ -443,7 +638,7 @@ function rnd(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a
 const f=x=>x.toFixed(1);
 
 /* Speicher */
-const KEY='alpenadvent.v1';
+const KEY='alpenadvent.v2';
 const fresh=()=>({coll:{},days:{},sim:0,plan:null,glit:{}});
 let mem=null;
 function load(){
@@ -463,7 +658,10 @@ function curDay(){
   if(n>=new Date(ADV_YEAR+1,0,1))return 25;
   return Math.min(n.getDate(),25);
 }
-const canOpenDay=d=>d<=curDay()&&!state.days[d];
+const nBoost=d=>state.days[d]?state.days[d].n||0:0;
+const done=d=>nBoost(d)>=3;
+const doneDays=()=>DAYS.filter(done).length;
+const canOpenDay=d=>d<=curDay()&&!done(d);
 
 /* =====================================================================
    Zeichen-Werkzeuge für die Kartenmotive
@@ -652,6 +850,11 @@ H.croissant=()=>sh(100,64)+G('tap an ob bob',Pa('M38 114Q56 72 100 66Q144 72 162
 
 
 
+/* Emoji-Motiv: großes Symbol mit Hüpfen und kleinem Begleiter */
+H.emo=p=>sh(100,40)+G('tap an ob bob','<text x="100" y="112" font-size="74" text-anchor="middle">'+p.e+'</text>')+
+  (p.a?G('float an','<text x="150" y="56" font-size="24" text-anchor="middle">'+p.a+'</text>','animation-delay:.3s'):'')+
+  tw(48,64,6,'#fff',0)+tw(160,98,5,'#fff6c0',.8)+tw(40,104,4,'#bfeaff',1.4);
+
 /* Szene: Himmel, Sterne, Berge, Schneehügel und Schneefall hinter dem Motiv */
 let uid=0;
 function scene(card){
@@ -677,10 +880,10 @@ function cardHTML(c,o){
   o=o||{};
   const isG=c.kind==='g',R_=RAR[c.rarity],col=isG?CATS.geschenk.color:CATS[c.cat].color;
   const label=isG?'Geschenk':(c.sub||CATS[c.cat].label),gl=o.glit?' glit':'';
-  const metaL=isG?'Tür '+c.day:(o.glit?'✦ Glitzer ✦':'Dave & Sasi'),metaR=isG?c.day+'. Dezember':'#'+pad(c.id)+'/'+COLLECT.length;
-  const front='<div class="face front"><div class="frame r-'+c.rarity+(isG?' gift':'')+gl+'" style="--el:'+col+'"><div class="inner">'+
-    '<div class="c-head"><span class="c-name">'+c.name+'</span><span class="c-el">'+label+'</span></div>'+
-    '<div class="c-art">'+artSVG(c)+'</div>'+
+  const metaL=isG?'Tür '+c.day:(o.glit?'✦ Glitzer ✦':'Dave & Sasi'),metaR=isG?c.day+'. Dezember':'#'+String(c.id).padStart(3,'0')+'/'+COLLECT.length;
+  const front='<div class="face front"><div class="frame r-'+c.rarity+(isG?' gift':'')+(isG?'':' k-'+c.cat)+gl+'" style="--el:'+col+'"><div class="inner">'+
+    '<div class="c-head"><span class="c-name"'+(c.name.length>15?' style="font-size:4.5cqw"':c.name.length>12?' style="font-size:5.3cqw"':'')+'>'+c.name+'</span><span class="c-el">'+label+'</span></div>'+
+    '<div class="c-art">'+artSVG(c)+(c.photo?'<img class="ph" src="'+c.photo+'" alt="" onerror="this.remove()">':'')+'</div>'+
     '<div class="c-meta"><span>'+metaL+'</span><span>'+metaR+'</span></div>'+
     '<p class="c-flavor">'+c.text+'</p>'+
     '<div class="c-foot">'+'◆'.repeat(R_.stars)+' '+R_.label+'</div>'+
@@ -756,18 +959,18 @@ function rollCollect(){
   return pool[Math.floor(rnd()*pool.length)];
 }
 function startBooster(d){
-  openDayNo=d;
-  $('#packTitle').textContent='Tür '+d;
+  openDayNo=d;const b=nBoost(d)+1;
+  $('#packTitle').textContent='Tür '+d+' · Booster '+b+'/3';
   setView('pack');
-  buildPack(d);
+  buildPack(d,b);
 }
-function buildPack(d){
+function buildPack(d,bn){
   stage.innerHTML='<div class="pack" id="pack">'+
     '<div class="pk-peek"></div>'+
     '<div class="foil pk-body" id="pbody">'+
       '<div class="pk-top">ALPENADVENT</div>'+
       '<div class="pk-date"><b>'+d+'</b><small>DEZEMBER</small></div>'+
-      '<div class="pk-bot">3 Karten + 1 Geschenk</div>'+
+      '<div class="pk-bot">'+(bn===3?'Booster 3 von 3 + Geschenk':'Booster '+bn+' von 3')+'</div>'+
       '<svg class="pk-trees" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40L0 24L14 8L24 20L40 2L56 22L70 10L84 24L100 12V40Z" fill="#7d1220"/><path d="M40 2L34 12L39 10L43 15L47 9Z M14 8L10 15L14 13L17 17Z M70 10L66 17L70 15L74 19Z" fill="#fff"/></svg>'+
     '</div>'+
     '<div class="foil pk-flap" id="pflap"><div class="pk-hint"><span>›››&nbsp; AUFREISSEN &nbsp;›››</span></div></div>'+
@@ -811,48 +1014,56 @@ function buildPack(d){
   zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!busy)finishOpen(1)}});
   function finishOpen(dir){
     if(busy||!canOpenDay(d))return;busy=true;
-    const items=drawBooster(d);
+    const items=drawBooster(d,bn);
     vibrate([20,30,40]);
     pack.classList.add('open');
     flap.style.transition='transform .55s cubic-bezier(.3,.6,.4,1),opacity .5s';
     flap.style.transform='translate('+(dir*130)+'%,-80%) rotate('+(dir*48)+'deg)';
     flap.style.opacity='0';glow.style.opacity='0';
     setTimeout(()=>body.classList.add('drop'),280);
-    setTimeout(()=>{busy=false;playSeq(items,d)},900);
+    setTimeout(()=>{busy=false;playSeq(items,d,bn)},900);
   }
 }
 /* 3 verschiedene Sammelkarten, die letzte Karte ist das Geschenk des Tages */
 function makePlan(){
   const ids=COLLECT.map(c=>c.id),sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  const slots=sh(ids.slice());
-  const cm=ids.filter(i=>COLLECT[i-1].rarity==='common'),ex=[];
-  while(slots.length+ex.length<DAYS.length*3)ex.push(cm[Math.floor(rnd()*cm.length)]);
-  const all=sh(slots.concat(ex)),plan=[];
-  for(let d=0;d<DAYS.length;d++)plan.push(all.slice(d*3,d*3+3));
-  for(let pass=0;pass<50;pass++){let bad=false;
-    for(let d=0;d<plan.length;d++)for(let k=0;k<3;k++)if(plan[d].indexOf(plan[d][k])!==k){
-      bad=true;const e=(d+1+Math.floor(rnd()*(plan.length-1)))%plan.length,m=Math.floor(rnd()*3),t=plan[e][m];
-      if(plan[d].indexOf(t)<0&&plan[e].filter((x,q)=>q!==m).indexOf(plan[d][k])<0){plan[e][m]=plan[d][k];plan[d][k]=t}}
+  let sizes,tot;
+  do{sizes=[];tot=0;for(let k=0;k<DAYS.length*3;k++){const z=rnd()<.5?3:4;sizes.push(z);tot+=z}}while(tot<ids.length+20);
+  const all=sh(ids.slice()),pool=ids.filter(i=>COLLECT[i-1].rarity!=='legendary');
+  while(all.length<tot)all.push(pool[Math.floor(rnd()*pool.length)]);
+  sh(all);
+  const plan=[];let p=0;
+  for(let d=0;d<DAYS.length;d++){const day=[];for(let b=0;b<3;b++){day.push(all.slice(p,p+sizes[d*3+b]));p+=sizes[d*3+b]}plan.push(day)}
+  const flat=d=>[].concat.apply([],plan[d]);
+  for(let pass=0;pass<200;pass++){let bad=false;
+    for(let d=0;d<plan.length;d++){let pos=0;
+      for(let b=0;b<3;b++)for(let k=0;k<plan[d][b].length;k++,pos++){
+        const v=plan[d][b][k];
+        if(flat(d).indexOf(v)===pos)continue;
+        bad=true;
+        for(let t=0;t<40;t++){
+          const e=(d+1+Math.floor(rnd()*(plan.length-1)))%plan.length,eb=Math.floor(rnd()*3),em=Math.floor(rnd()*plan[e][eb].length),w=plan[e][eb][em];
+          if(flat(d).indexOf(w)<0&&flat(e).indexOf(v)<0){plan[e][eb][em]=v;plan[d][b][k]=w;break}}}}
     if(!bad)break}
   return plan;
 }
-/* 3 Sammelkarten laut Plan (alle 58 bis Tag 24), die letzte Karte ist das Geschenk */
-function drawBooster(d){
-  if(!state.plan||state.plan.length!==DAYS.length)state.plan=makePlan();
-  const picks=state.plan[d-1].map(id=>COLLECT[id-1]);
+/* 3 Booster pro Tag mit 3 bis 4 Karten, im letzten kommt das Geschenk */
+function drawBooster(d,b){
+  if(!state.plan||state.plan.length!==DAYS.length||!state.plan[0][0])state.plan=makePlan();
+  const picks=state.plan[d-1][b-1].map(id=>COLLECT[id-1]);
   const items=picks.map(c=>{const had=state.coll[c.id]||0;state.coll[c.id]=had+1;
     const gl=rnd()<(c.rarity==='legendary'?.5:c.rarity==='epic'?.3:.18);if(gl)state.glit[c.id]=(state.glit[c.id]||0)+1;
     return{card:c,isNew:had===0,count:had+1,glit:gl}});
-  items.push({card:GIFTS[d-1],isNew:true,count:1,gift:true});
-  state.days[d]={c:picks.map(c=>c.id),t:Date.now()};
+  if(b===3)items.push({card:GIFTS[d-1],isNew:true,count:1,gift:true});
+  state.days[d]={n:b,t:Date.now()};
   save();updateChip();
   return items;
 }
-function playSeq(items,d){
+function playSeq(items,d,bn){
   let i=0;
   function step(){
     const it=items[i],c=it.card,last=!!it.gift,R_=RAR[c.rarity];
-    stage.innerHTML='<div class="reveal"><p class="eyebrow">'+(last?'Dein Geschenk für den '+d+'. Dezember':'Karte '+(i+1)+' von '+(items.length-1))+'</p>'+
+    stage.innerHTML='<div class="reveal"><p class="eyebrow">'+(last?'Dein Geschenk für den '+d+'. Dezember':'Booster '+bn+' · Karte '+(i+1)+' von '+items.filter(x=>!x.gift).length)+'</p>'+
       '<div class="slot rise r-'+c.rarity+'" id="slot">'+cardHTML(c,{flip:true,gift:last,glit:it.glit})+'<div class="burst" id="burst"></div></div>'+
       '<p class="hint pulse-t" id="rvHint">'+(last?'Die letzte Karte ist dein Geschenk. Tippe zum Umdrehen.':'Tippe auf die Karte, um sie umzudrehen.')+'</p>'+
       '<div class="rvinfo" id="rvInfo" hidden></div></div>';
@@ -860,7 +1071,7 @@ function playSeq(items,d){
     let flipped=false;
     wrap.addEventListener('click',()=>{
       if(flipped)return;flipped=true;
-      fl.classList.remove('facedown');
+      fl.classList.add('flipping');setTimeout(()=>fl.classList.remove('facedown'),320);
       vibrate(c.rarity==='legendary'?[30,40,30,40,80]:c.rarity==='epic'?[30,40,60]:15);
       setTimeout(()=>{
         slot.classList.add('shown');
@@ -875,11 +1086,12 @@ function playSeq(items,d){
         if(last){
           info.innerHTML='<span class="tag gift">Tür '+d+' geöffnet</span><h2>'+c.name+'</h2><p>'+c.text+'</p><button class="btn" id="nx">Zum Kalender</button>';
         }else{
-          info.innerHTML='<span class="tag '+(it.isNew?'new':'dup')+'">'+(it.isNew?'Neu in der Sammlung':'Doppelt · ×'+it.count)+(it.glit?' · ✦ Glitzer':'')+'</span><h2>'+c.name+'</h2><p>'+R_.label+' · '+CATS[c.cat].label+'</p><button class="btn" id="nx">'+(i===items.length-2?'Zum Geschenk':'Weiter')+'</button>';
+          info.innerHTML='<span class="tag '+(it.isNew?'new':'dup')+'">'+(it.isNew?'Neu in der Sammlung':'Doppelt · ×'+it.count)+(it.glit?' · ✦ Glitzer':'')+'</span><h2>'+c.name+'</h2><p>'+R_.label+' · '+(c.sub||CATS[c.cat].label)+'</p><button class="btn" id="nx">'+(items[i+1]&&items[i+1].gift?'Zum Geschenk':items[i+1]?'Weiter':bn<3?'Nächster Booster':'Zum Kalender')+'</button>';
         }
         info.hidden=false;
         $('#nx').addEventListener('click',()=>{
           if(last){setView('cal');return}
+          if(!items[i+1]){if(bn<3)startBooster(d);else setView('cal');return}
           slot.classList.remove('rise');slot.classList.add('leave');
           setTimeout(()=>{i++;step()},330);
         });
@@ -896,18 +1108,18 @@ function playSeq(items,d){
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function fmtCd(ms){const s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
 function calHeadHTML(){
-  const cd=curDay(),nOpen=Object.keys(state.days).length;
+  const cd=curDay(),nOpen=doneDays();
   if(cd===0){
     const ms=new Date(ADV_YEAR,11,1)-new Date(),days=Math.floor(ms/86400000);
-    return '<h1>Bald geht es los</h1><p>Die erste Tür öffnet sich am 1. Dezember. Jede Tür bringt einen Booster mit 3 Karten und einem Geschenk.</p><div class="cdbig" id="cdbig">'+days+' Tage '+fmtCd(ms%86400000)+'</div>';
+    return '<h1>Bald geht es los</h1><p>Die erste Tür öffnet sich am 1. Dezember. Jede Tür bringt drei Booster mit Karten und am Ende ein Geschenk.</p><div class="cdbig" id="cdbig">'+days+' Tage '+fmtCd(ms%86400000)+'</div>';
   }
   if(cd>=25){
     return '<h1>Der Advent ist vorbei</h1><p>Alle Türen sind offen. Du hast '+nOpen+' von 24 geöffnet.</p>';
   }
   const miss=DAYS.filter(d=>canOpenDay(d)&&d<cd).length;
   let h='<h1>'+cd+'. Dezember</h1>';
-  if(canOpenDay(cd))h+='<p>Heute wartet ein Booster auf dich.</p><button class="btn" id="btnToday">Heutigen Booster öffnen</button>';
-  else if(cd<24){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);h+='<p>Heute schon geöffnet. Die nächste Tür geht um Mitternacht auf.</p><div class="cdbig" id="cdbig">'+fmtCd(state.sim?0:m-n)+'</div>'}
+  if(canOpenDay(cd))h+='<p>'+(nBoost(cd)?'Noch '+(3-nBoost(cd))+' Booster für heute.':'Heute warten 3 Booster auf dich.')+'</p><button class="btn" id="btnToday">Nächsten Booster öffnen</button>';
+  else if(cd<24){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);h+='<p>Heute alles geöffnet. Die nächste Tür geht um Mitternacht auf.</p><div class="cdbig" id="cdbig">'+fmtCd(state.sim?0:m-n)+'</div>'}
   else h+='<p>Das war die letzte Tür.</p>';
   if(miss>0)h+='<p>Du hast noch '+miss+' verpasste '+(miss===1?'Tür':'Türen')+'. Die kannst du jederzeit nachholen.</p>';
   return h;
@@ -917,15 +1129,15 @@ function renderCal(){
   $('#calHead').innerHTML=calHeadHTML();
   const b=$('#btnToday');if(b)b.addEventListener('click',()=>startBooster(cd));
   $('#doors').innerHTML=DAYS.map(d=>{
-    if(state.days[d]){const g=GIFTS[d-1];return '<button class="door open r-'+g.rarity+'" data-day="'+d+'" aria-label="Tür '+d+': '+g.name+'"><span class="dart">'+artSVG(g)+'</span><span class="dn">'+d+'</span></button>'}
-    if(d<=cd)return '<button class="door ready'+(d===cd?' today':'')+'" data-day="'+d+'" aria-label="Tür '+d+' öffnen">'+d+'</button>';
+    if(done(d)){const g=GIFTS[d-1];return '<button class="door open r-'+g.rarity+'" data-day="'+d+'" aria-label="Tür '+d+': '+g.name+'"><span class="dart">'+artSVG(g)+'</span><span class="dn">'+d+'</span></button>'}
+    if(d<=cd)return '<button class="door ready'+(d===cd?' today':'')+'" data-day="'+d+'" aria-label="Tür '+d+' öffnen">'+d+(nBoost(d)?'<span class="bdg">'+nBoost(d)+'/3</span>':'')+'</button>';
     return '<div class="door locked" aria-label="Tür '+d+' noch verschlossen"><span>'+d+'</span>'+LOCK+'</div>';
   }).join('');
 }
 $('#doors').addEventListener('click',e=>{
   const b=e.target.closest('.door[data-day]');if(!b)return;
   const d=+b.dataset.day;
-  if(state.days[d])openModal(GIFTS[d-1]);else if(canOpenDay(d))startBooster(d);
+  if(done(d))openModal(GIFTS[d-1]);else if(canOpenDay(d))startBooster(d);
 });
 function tickCd(){
   const el=$('#cdbig');
@@ -939,37 +1151,39 @@ function tickCd(){
   tickCd.last=day;
 }
 function updateChip(){
-  const cd=curDay(),n=Object.keys(state.days).length;
+  const cd=curDay(),n=doneDays();
   $('#chip').innerHTML=cd===0?'Start am <b>1. Dez</b>':'Türen <b>'+n+'</b>/24';
 }
 
 /* =====================================================================
    Sammlung und Detailansicht
    ===================================================================== */
-let seg='c';
+let seg='c',cf='all';
 function renderColl(){
-  const oc=COLLECT.filter(c=>state.coll[c.id]).length,og=Object.keys(state.days).length;
+  const oc=COLLECT.filter(c=>state.coll[c.id]).length,og=doneDays();
   $('#segC').textContent='Karten '+oc+'/'+COLLECT.length;
   $('#segG').textContent='Geschenke '+og+'/24';
   $('#segC').setAttribute('aria-pressed',seg==='c');$('#segG').setAttribute('aria-pressed',seg==='g');
+  $('#catRow').hidden=seg!=='c';
   if(seg==='c'){
+    $('#catRow').innerHTML=['all'].concat(Object.keys(CATS).filter(k=>k!=='geschenk')).map(k=>{const all=k==='all'?COLLECT:COLLECT.filter(c=>c.cat===k),got=all.filter(c=>state.coll[c.id]).length;return '<button class="cchip" data-cf="'+k+'" aria-pressed="'+(cf===k)+'">'+(k==='all'?'Alle':CATS[k].label)+' '+got+'/'+all.length+'</button>'}).join('');
     $('#collBar').style.width=(oc/COLLECT.length*100).toFixed(1)+'%';
     $('#rarRow').innerHTML=RAR_ORDER.map(k=>{
       const all=COLLECT.filter(c=>c.rarity===k),got=all.filter(c=>state.coll[c.id]).length;
       return '<span class="r-'+k+'"><b>'+RAR[k].label+'</b> '+got+'/'+all.length+'</span>';
     }).join('');
-    $('#grid').innerHTML=COLLECT.map(c=>{
+    $('#grid').innerHTML=COLLECT.filter(c=>cf==='all'||c.cat===cf).map(c=>{
       const n=state.coll[c.id];
-      if(!n)return '<div class="cell unk"><div class="unkcard">#'+pad(c.id)+'</div></div>';
+      if(!n)return '<div class="cell unk"><div class="unkcard">#'+String(c.id).padStart(3,'0')+'</div></div>';
       return '<button class="cell" data-k="c" data-id="'+c.id+'" aria-label="'+c.name+' ansehen">'+cardHTML(c,{mini:true,glit:!!state.glit[c.id]})+(n>1?'<span class="cnt">×'+n+'</span>':'')+'</button>';
     }).join('');
   }else{
     $('#collBar').style.width=(og/24*100).toFixed(1)+'%';
     $('#rarRow').innerHTML=RAR_ORDER.map(k=>{
-      const all=GIFTS.filter(g=>g.rarity===k),got=all.filter(g=>state.days[g.day]).length;
+      const all=GIFTS.filter(g=>g.rarity===k),got=all.filter(g=>done(g.day)).length;
       return '<span class="r-'+k+'"><b>'+RAR[k].label+'</b> '+got+'/'+all.length+'</span>';
     }).join('');
-    $('#grid').innerHTML=GIFTS.map(g=>state.days[g.day]
+    $('#grid').innerHTML=GIFTS.map(g=>done(g.day)
       ?'<button class="cell" data-k="g" data-id="'+g.day+'" aria-label="'+g.name+' ansehen">'+cardHTML(g,{mini:true})+'</button>'
       :'<div class="cell unk"><div class="unkcard">Tür '+g.day+'</div></div>').join('');
   }
@@ -978,6 +1192,7 @@ function renderColl(){
 }
 $('#segC').addEventListener('click',()=>{seg='c';renderColl()});
 $('#segG').addEventListener('click',()=>{seg='g';renderColl()});
+$('#catRow').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;cf=b.dataset.cf;renderColl()});
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('.cell[data-id]');if(!b)return;
   const id=+b.dataset.id;
