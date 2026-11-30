@@ -1,0 +1,2 @@
+Hier kommen die Sprachnachrichten hinein (MP3 oder M4A, am besten 10 bis 30 Sekunden).
+Dann in config.js eintragen, bei welcher Karte welche Datei abgespielt wird.

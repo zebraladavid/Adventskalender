@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="config.js"></script>
 <title>Alpenadvent</title>
 <meta name="theme-color" content="#0a1424">
 <style>
@@ -10,7 +10,7 @@
   color-scheme:dark;
   --bg:#0a1424; --surface:#13233a; --line:#27415f;
   --fg:#f3f6fa; --muted:#93a8c2; --accent:#ed2939; --accent-ink:#fff; --gold:#f2b84b; --cream:#fdf6ee;
-  --font-display:'Big Shoulders Display','Roboto Condensed','sans-serif-condensed','Arial Narrow',Impact,sans-serif;
+  --font-display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
   --font-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -203,7 +203,7 @@ svg .wob{animation:wob 2.2s ease-in-out infinite}
 
 /* Sammlung */
 .coll-head{display:flex;flex-direction:column;gap:10px;padding-block:12px 14px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(19,35,58,.85);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:rgba(19,35,58,.85);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:700;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .bar{height:8px;border-radius:99px;background:var(--surface);overflow:hidden;border:1px solid var(--line)}
@@ -269,7 +269,9 @@ summary{cursor:pointer;padding:8px 0}
 .k-foto .c-foot{color:#8a7f70}
 .k-foto .c-art{border:1.4cqw solid #fff;border-radius:.6cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.35);transform:rotate(1deg)}
 .k-foto .c-el{color:#6a5f52;border-color:#6a5f52;background:transparent}
-.k-foto .c-art{aspect-ratio:1/1}
+.k-foto .c-art{aspect-ratio:3/4}
+.k-foto .c-name,.k-foto .c-flavor{display:none}
+.k-foto .c-head{justify-content:flex-end}
 .c-art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .k-paar .inner{background:radial-gradient(circle at 50% 0,#4a1636,#1c0a1e 70%)}
 .k-paar.frame{animation:lvg 2.8s ease-in-out infinite}
@@ -299,6 +301,10 @@ summary{cursor:pointer;padding:8px 0}
 .flipper.flipping{animation:flipx .64s ease-in-out}
 @keyframes flipx{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
 #packTitle{font-size:19px;line-height:1.15;margin:0}
+
+.vbtn{position:absolute;right:2.4cqw;bottom:2.4cqw;z-index:3;width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;font-size:5.4cqw;line-height:1;background:#f2b84b;color:#2a1a05;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.5);cursor:pointer;animation:vpl 1.8s ease-in-out infinite}
+.vbtn.on{background:#5fe08a;animation:none;box-shadow:0 0 0 1.2cqw rgba(95,224,138,.35)}
+@keyframes vpl{50%{transform:scale(1.14)}}
 </style>
 </head><body>
 
@@ -333,7 +339,7 @@ summary{cursor:pointer;padding:8px 0}
 
   <section class="view" id="view-coll" hidden>
     <div class="coll-head">
-      <div class="seg"><button id="segC" aria-pressed="true"></button><button id="segG" aria-pressed="false"></button></div>
+      <div class="seg"><button id="segC" aria-pressed="true"></button><button id="segG" aria-pressed="false"></button><button id="segV" aria-pressed="false" hidden></button></div>
       <div class="bar"><i id="collBar" style="width:0"></i></div>
       <div class="rar-row" id="rarRow"></div>
     </div>
@@ -375,7 +381,7 @@ summary{cursor:pointer;padding:8px 0}
    ===================================================================== */
 /* Geschenke und Sammelkarten */
 const GIFT_DATA=[
- ["Kakao-Spaziergang","Ein gemeinsamer Spaziergang mit anschließendem heißem Kakao. Ich trage die Thermoskanne, du die Verantwortung.","common","mug",{liq:'#5a2f1a',cream:true,band:'#ed2939'}],
+ ["Weihnachtsfilm","Gemeinsam einen Weihnachtsfilm schauen. Ich werde nur einmal kurz gerührt sein. Vielleicht zweimal.","common","tv"],
  ["Überraschungsblume","Eine Überraschungsblume. Wenn sie sprechen könnte, würde sie sagen: Ich Liebe dich.","common","tulpe"],
  ["Spülmaschine","Ich räume die Spülmaschine für dich aus.","common","teller"],
  ["Massage mit Öl","10 Minuten Massage mit warmem Öl. Beschwerden bitte erst nach Minute 10 einreichen.","epic","spa"],
@@ -395,7 +401,7 @@ const GIFT_DATA=[
  ["Rücken knacken lassen","Ich mache mit dir alle deine Youtube Videos und wir lassen es knacken :P","rare","tv"],
  ["Aufgabe übernommen","Ich übernehme eine Aufgabe von dir. Du wirst sie nie wiedersehen und nie vermissen.","common","washer"],
  ["Rücken & Kopf","15 Minuten Rücken kraulen und Kopf massieren. Nicht verhandelbar, aber sehr angenehm.","rare","decke"],
- ["Weihnachtsfilm","Gemeinsam einen Weihnachtsfilm schauen. Ich werde nur einmal kurz gerührt sein. Vielleicht zweimal.","common","tv"],
+ ["Kakao-Spaziergang","Ein gemeinsamer Spaziergang mit anschließendem heißem Kakao. Ich trage die Thermoskanne, du die Verantwortung.","common","mug",{liq:'#5a2f1a',cream:true,band:'#ed2939'}],
  ["Wellnessabend","Ein kleiner Wellnessabend mit Baden, Kerzen und Entspannung. Ich bringe das Handtuch und halte den Mund.","epic","kerze"],
  ["Kleine Überraschung","Eine kleine Überraschung, die ich extra für dich besorgt habe. Ich verrate nichts und zapple.","rare","present"],
  ["Lass uns doch mal gemeinsam lachen :D","Wir gehen zusammen auf eine Comedy Show und lachen uns hoffentlich kaputt :P","legendary","concert"],
@@ -576,31 +582,32 @@ const COLLECT_DATA=[
  ["Heiligabend","advent","","epic","emo","Alle sind da, alle sind laut, und heimlich sind alle gerührt.",{e:"🎅",a:"🎁"}],
  ["Silvester","advent","","epic","emo","Sekt, Raketen, gute Vorsätze. Die letzten halten bis Januar, manchmal.",{e:"🎆",a:"🥂"}],
  ["Winterspaziergang","advent","","common","emo","Handschuhe, Atem, Schnee. Man spürt die Nase nicht mehr, aber das Herz schon.",{e:"🧣",a:"❄️"}],
- ["Unser erstes Foto","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
- ["Erstes Date","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Beste Urlaubsfoto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Lachen bis zum Umfallen","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Kuss-Foto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Bergfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Strandfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Dave und Sasi in Tracht","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Weihnachtsfoto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Verrücktes Foto","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Selfie-Fail","foto","","common","emo","",{e:"📷",a:"❤️"}],
- ["Foto mit Freunden","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Konzertfoto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Kuschelfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
- ["Essensfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
- ["Sonnenuntergangs-Foto","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Foto vom Anfang","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Foto im Schnee","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Fotoautomat-Streifen","foto","","rare","emo","",{e:"📷",a:"❤️"}],
- ["Foto mit dem Haus","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Foto vom Zug oder Flieger","foto","","common","emo","",{e:"📷",a:"❤️"}],
- ["Zufallsfoto","foto","","common","emo","",{e:"📷",a:"❤️"}],
- ["Foto zum Rahmen","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
- ["Liebstes Foto von Sasi","foto","","epic","emo","",{e:"📷",a:"❤️"}],
- ["Liebstes Foto von Dave","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 01","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 02","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 03","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 04","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 05","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 06","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 07","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 08","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 09","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 10","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 11","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 12","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 13","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 14","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 15","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 16","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 17","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 18","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 19","foto","","rare","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 20","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 21","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 22","foto","","common","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 23","foto","","legendary","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 24","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 25","foto","","epic","emo","",{e:"📷",a:"❤️"}],
+ ["Foto 26","foto","","rare","emo","",{e:"📷",a:"❤️"}],
 ];
 const CATS={
   haus:{label:'Haus',color:'#ffb86b',sky:['#2a1a2e','#c9704a']},
@@ -876,6 +883,7 @@ function artSVG(card){
 /* =====================================================================
    Karten-HTML
    ===================================================================== */
+const voiceOf=c=>{const k=c.kind==='g'?'Tür '+c.day:c.name;return (window.VOICE||{})[k]||''};
 function cardHTML(c,o){
   o=o||{};
   const isG=c.kind==='g',R_=RAR[c.rarity],col=isG?CATS.geschenk.color:CATS[c.cat].color;
@@ -883,7 +891,7 @@ function cardHTML(c,o){
   const metaL=isG?'Tür '+c.day:(o.glit?'✦ Glitzer ✦':'Dave & Sasi'),metaR=isG?c.day+'. Dezember':'#'+String(c.id).padStart(3,'0')+'/'+COLLECT.length;
   const front='<div class="face front"><div class="frame r-'+c.rarity+(isG?' gift':'')+(isG?'':' k-'+c.cat)+gl+'" style="--el:'+col+'"><div class="inner">'+
     '<div class="c-head"><span class="c-name"'+(c.name.length>15?' style="font-size:4.5cqw"':c.name.length>12?' style="font-size:5.3cqw"':'')+'>'+c.name+'</span><span class="c-el">'+label+'</span></div>'+
-    '<div class="c-art">'+artSVG(c)+(c.photo?'<img class="ph" src="'+c.photo+'" alt="" onerror="this.remove()">':'')+'</div>'+
+    '<div class="c-art">'+artSVG(c)+(c.photo?'<img class="ph" src="'+c.photo+'" alt="" onerror="this.remove()">':'')+(voiceOf(c)?'<span class="vbtn" role="button" tabindex="0" data-v="'+voiceOf(c)+'" aria-label="Sprachnachricht abspielen">🔊</span>':'')+'</div>'+
     '<div class="c-meta"><span>'+metaL+'</span><span>'+metaR+'</span></div>'+
     '<p class="c-flavor">'+c.text+'</p>'+
     '<div class="c-foot">'+'◆'.repeat(R_.stars)+' '+R_.label+'</div>'+
@@ -1026,30 +1034,36 @@ function buildPack(d,bn){
 }
 /* 3 verschiedene Sammelkarten, die letzte Karte ist das Geschenk des Tages */
 function makePlan(){
-  const ids=COLLECT.map(c=>c.id),sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const ph=COLLECT.filter(c=>c.photo).map(c=>c.id),ot=COLLECT.filter(c=>!c.photo).map(c=>c.id),nd=DAYS.length;
   let sizes,tot;
-  do{sizes=[];tot=0;for(let k=0;k<DAYS.length*3;k++){const z=rnd()<.5?3:4;sizes.push(z);tot+=z}}while(tot<ids.length+20);
-  const all=sh(ids.slice()),pool=ids.filter(i=>COLLECT[i-1].rarity!=='legendary');
-  while(all.length<tot)all.push(pool[Math.floor(rnd()*pool.length)]);
-  sh(all);
-  const plan=[];let p=0;
-  for(let d=0;d<DAYS.length;d++){const day=[];for(let b=0;b<3;b++){day.push(all.slice(p,p+sizes[d*3+b]));p+=sizes[d*3+b]}plan.push(day)}
-  const flat=d=>[].concat.apply([],plan[d]);
+  do{sizes=[];tot=0;for(let k=0;k<nd*3;k++){const z=rnd()<.5?3:4;sizes.push(z);tot+=z}}while(tot<COLLECT.length+20);
+  const grid=[];for(let d=0;d<nd;d++){const day=[];for(let b=0;b<3;b++)day.push(new Array(sizes[d*3+b]).fill(0));grid.push(day)}
+  const fixed={};
+  /* an jedem Tag mindestens ein Foto, Rest verteilt */
+  const days=sh([...Array(nd).keys()]),pp=sh(ph.slice());
+  pp.forEach((id,i)=>{const d=i<nd?days[i]:Math.floor(rnd()*nd);
+    for(;;){const b=Math.floor(rnd()*3),k=Math.floor(rnd()*grid[d][b].length);if(!grid[d][b][k]){grid[d][b][k]=id;fixed[d+'.'+b+'.'+k]=1;break}}});
+  const pool=ot.filter(i=>COLLECT[i-1].rarity!=='legendary'),all=ot.slice();
+  const empty=tot-ph.length;while(all.length<empty)all.push(pool[Math.floor(rnd()*pool.length)]);
+  sh(all);let p=0;
+  for(let d=0;d<nd;d++)for(let b=0;b<3;b++)for(let k=0;k<grid[d][b].length;k++)if(!fixed[d+'.'+b+'.'+k])grid[d][b][k]=all[p++];
+  const flat=d=>[].concat.apply([],grid[d]);
   for(let pass=0;pass<200;pass++){let bad=false;
-    for(let d=0;d<plan.length;d++){let pos=0;
-      for(let b=0;b<3;b++)for(let k=0;k<plan[d][b].length;k++,pos++){
-        const v=plan[d][b][k];
-        if(flat(d).indexOf(v)===pos)continue;
+    for(let d=0;d<nd;d++){let pos=0;
+      for(let b=0;b<3;b++)for(let k=0;k<grid[d][b].length;k++,pos++){
+        const v=grid[d][b][k];if(fixed[d+'.'+b+'.'+k]||flat(d).indexOf(v)===pos)continue;
         bad=true;
-        for(let t=0;t<40;t++){
-          const e=(d+1+Math.floor(rnd()*(plan.length-1)))%plan.length,eb=Math.floor(rnd()*3),em=Math.floor(rnd()*plan[e][eb].length),w=plan[e][eb][em];
-          if(flat(d).indexOf(w)<0&&flat(e).indexOf(v)<0){plan[e][eb][em]=v;plan[d][b][k]=w;break}}}}
+        for(let t=0;t<60;t++){
+          const e=(d+1+Math.floor(rnd()*(nd-1)))%nd,eb=Math.floor(rnd()*3),em=Math.floor(rnd()*grid[e][eb].length),w=grid[e][eb][em];
+          if(fixed[e+'.'+eb+'.'+em])continue;
+          if(flat(d).indexOf(w)<0&&flat(e).indexOf(v)<0){grid[e][eb][em]=v;grid[d][b][k]=w;break}}}}
     if(!bad)break}
-  return plan;
+  return grid;
 }
 /* 3 Booster pro Tag mit 3 bis 4 Karten, im letzten kommt das Geschenk */
 function drawBooster(d,b){
-  if(!state.plan||state.plan.length!==DAYS.length||!state.plan[0][0])state.plan=makePlan();
+  if(!state.plan||state.pv!==3||state.plan.length!==DAYS.length||!state.plan[0][0]){state.plan=makePlan();state.pv=3}
   const picks=state.plan[d-1][b-1].map(id=>COLLECT[id-1]);
   const items=picks.map(c=>{const had=state.coll[c.id]||0;state.coll[c.id]=had+1;
     const gl=rnd()<(c.rarity==='legendary'?.5:c.rarity==='epic'?.3:.18);if(gl)state.glit[c.id]=(state.glit[c.id]||0)+1;
@@ -1159,12 +1173,34 @@ function updateChip(){
    Sammlung und Detailansicht
    ===================================================================== */
 let seg='c',cf='all';
+const haveCard=c=>c.kind==='g'?done(c.day):!!state.coll[c.id];
+function voiceCards(){const V=window.VOICE||{},o=[];COLLECT.forEach(c=>{if(V[c.name])o.push(c)});GIFTS.forEach(g=>{if(V['Tür '+g.day])o.push(g)});return o}
+function renderVoice(){
+  const L=voiceCards(),got=L.filter(haveCard).length;
+  $('#collBar').style.width=(L.length?got/L.length*100:0).toFixed(1)+'%';
+  $('#rarRow').innerHTML='<span><b>Sprachnachrichten gesammelt</b> '+got+'/'+L.length+'</span>';
+  $('#grid').innerHTML=L.map(c=>haveCard(c)?'<button class="cell" data-k="'+c.kind+'" data-id="'+(c.kind==='g'?c.day:c.id)+'" aria-label="'+c.name+' ansehen">'+cardHTML(c,{mini:true,glit:c.kind==='c'&&!!state.glit[c.id]})+'</button>':'<div class="cell unk"><div class="unkcard">🔊</div></div>').join('');
+}
+/* Sprachnachrichten abspielen */
+let au=null,auBtn=null;
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.vbtn');if(!b)return;
+  e.stopPropagation();e.preventDefault();
+  if(au&&auBtn===b&&!au.paused){au.pause();b.classList.remove('on');return}
+  if(au){au.pause();if(auBtn)auBtn.classList.remove('on')}
+  const a=new Audio(b.dataset.v);au=a;auBtn=b;b.classList.add('on');
+  a.addEventListener('ended',()=>b.classList.remove('on'));
+  a.play().catch(()=>b.classList.remove('on'));
+},true);
 function renderColl(){
   const oc=COLLECT.filter(c=>state.coll[c.id]).length,og=doneDays();
   $('#segC').textContent='Karten '+oc+'/'+COLLECT.length;
   $('#segG').textContent='Geschenke '+og+'/24';
+  const VL=voiceCards();$('#segV').hidden=!VL.length;$('#segV').textContent='🔊 '+VL.filter(haveCard).length+'/'+VL.length;
+  $('#segV').setAttribute('aria-pressed',seg==='v');
   $('#segC').setAttribute('aria-pressed',seg==='c');$('#segG').setAttribute('aria-pressed',seg==='g');
   $('#catRow').hidden=seg!=='c';
+  if(seg==='v'){renderVoice();return}
   if(seg==='c'){
     $('#catRow').innerHTML=['all'].concat(Object.keys(CATS).filter(k=>k!=='geschenk')).map(k=>{const all=k==='all'?COLLECT:COLLECT.filter(c=>c.cat===k),got=all.filter(c=>state.coll[c.id]).length;return '<button class="cchip" data-cf="'+k+'" aria-pressed="'+(cf===k)+'">'+(k==='all'?'Alle':CATS[k].label)+' '+got+'/'+all.length+'</button>'}).join('');
     $('#collBar').style.width=(oc/COLLECT.length*100).toFixed(1)+'%';
@@ -1192,6 +1228,7 @@ function renderColl(){
 }
 $('#segC').addEventListener('click',()=>{seg='c';renderColl()});
 $('#segG').addEventListener('click',()=>{seg='g';renderColl()});
+$('#segV').addEventListener('click',()=>{seg='v';renderColl()});
 $('#catRow').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;cf=b.dataset.cf;renderColl()});
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('.cell[data-id]');if(!b)return;
