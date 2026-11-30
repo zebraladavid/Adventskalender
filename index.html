@@ -305,6 +305,16 @@ summary{cursor:pointer;padding:8px 0}
 .vbtn{position:absolute;right:2.4cqw;bottom:2.4cqw;z-index:3;width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;font-size:5.4cqw;line-height:1;background:#f2b84b;color:#2a1a05;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.5);cursor:pointer;animation:vpl 1.8s ease-in-out infinite}
 .vbtn.on{background:#5fe08a;animation:none;box-shadow:0 0 0 1.2cqw rgba(95,224,138,.35)}
 @keyframes vpl{50%{transform:scale(1.14)}}
+
+/* Handy-sichere Fotos: kein 3D, keine Drehung, keine Mischmodi */
+.tilt{transform-style:flat!important}
+.k-foto .c-art,.k-urlaub .c-art{transform:none!important}
+.k-foto .holo{display:none}
+.k-foto .glitter{mix-blend-mode:normal;opacity:.45}
+.k-foto .c-art{overflow:hidden;isolation:isolate}
+.c-art .ph{z-index:1;transform:none;will-change:auto}
+.flipper.flipping{animation:flipx2 .64s ease-in-out!important}
+@keyframes flipx2{0%{transform:scaleX(1)}50%{transform:scaleX(0.02)}100%{transform:scaleX(1)}}
 </style>
 </head><body>
 
@@ -891,7 +901,7 @@ function cardHTML(c,o){
   const metaL=isG?'Tür '+c.day:(o.glit?'✦ Glitzer ✦':'Dave & Sasi'),metaR=isG?c.day+'. Dezember':'#'+String(c.id).padStart(3,'0')+'/'+COLLECT.length;
   const front='<div class="face front"><div class="frame r-'+c.rarity+(isG?' gift':'')+(isG?'':' k-'+c.cat)+gl+'" style="--el:'+col+'"><div class="inner">'+
     '<div class="c-head"><span class="c-name"'+(c.name.length>15?' style="font-size:4.5cqw"':c.name.length>12?' style="font-size:5.3cqw"':'')+'>'+c.name+'</span><span class="c-el">'+label+'</span></div>'+
-    '<div class="c-art">'+artSVG(c)+(c.photo?'<img class="ph" src="'+c.photo+'" alt="" onerror="this.remove()">':'')+(voiceOf(c)?'<span class="vbtn" role="button" tabindex="0" data-v="'+voiceOf(c)+'" aria-label="Sprachnachricht abspielen">🔊</span>':'')+'</div>'+
+    '<div class="c-art">'+artSVG(c)+(c.photo?'<img class="ph" src="'+c.photo+'" alt="" decoding="sync" onerror="this.style.display=\'none\'">':'')+(voiceOf(c)?'<span class="vbtn" role="button" tabindex="0" data-v="'+voiceOf(c)+'" aria-label="Sprachnachricht abspielen">🔊</span>':'')+'</div>'+
     '<div class="c-meta"><span>'+metaL+'</span><span>'+metaR+'</span></div>'+
     '<p class="c-flavor">'+c.text+'</p>'+
     '<div class="c-foot">'+'◆'.repeat(R_.stars)+' '+R_.label+'</div>'+
